@@ -274,7 +274,9 @@ function initDieDiagram() {
       blk.classList.toggle("is-active", blk.dataset.die === key);
     });
     traces.forEach((tr) => {
-      tr.classList.toggle("is-lit", tr.dataset.trace === key);
+      const lit = tr.dataset.trace === key;
+      tr.classList.toggle("is-lit", lit);
+      if (lit && tr.parentNode) tr.parentNode.appendChild(tr);
     });
 
     if (readoutId) readoutId.textContent = data.id;

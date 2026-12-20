@@ -602,6 +602,7 @@ code {
   width: 100%;
   height: auto;
   color: var(--text);
+  text-rendering: geometricPrecision;
 }
 
 .die-package {
@@ -628,6 +629,7 @@ code {
   stroke: var(--border-strong);
   stroke-width: 2;
   stroke-linecap: round;
+  stroke-linejoin: round;
   transition: stroke 0.25s var(--ease), filter 0.25s var(--ease);
 }
 
@@ -671,8 +673,16 @@ code {
 .die-block:hover rect,
 .die-block:focus-visible rect,
 .die-block.is-active rect {
-  fill: var(--accent-soft);
+  fill: #2c261f;
+  fill: color-mix(in srgb, var(--accent) 16%, var(--surface-elevated));
   stroke: var(--accent);
+}
+
+[data-theme="light"] .die-block:hover rect,
+[data-theme="light"] .die-block:focus-visible rect,
+[data-theme="light"] .die-block.is-active rect {
+  fill: #f3eadc;
+  fill: color-mix(in srgb, var(--accent) 14%, var(--surface-elevated));
 }
 
 .blk-idx {

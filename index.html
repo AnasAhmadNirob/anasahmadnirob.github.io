@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -156,22 +156,22 @@
 
               <!-- Package pins -->
               <g class="die-pins" aria-hidden="true">
-                <!-- Left pins -->
-                <rect x="28" y="78" width="16" height="8" rx="2" />
+                <!-- Left pins (35px pitch, centered on rows at y=120, 190, 260) -->
+                <rect x="28" y="81" width="16" height="8" rx="2" />
                 <rect x="28" y="116" width="16" height="8" rx="2" />
-                <rect x="28" y="154" width="16" height="8" rx="2" />
-                <rect x="28" y="192" width="16" height="8" rx="2" />
-                <rect x="28" y="230" width="16" height="8" rx="2" />
-                <rect x="28" y="268" width="16" height="8" rx="2" />
-                <rect x="28" y="302" width="16" height="8" rx="2" />
-                <!-- Right pins -->
-                <rect x="376" y="78" width="16" height="8" rx="2" />
+                <rect x="28" y="151" width="16" height="8" rx="2" />
+                <rect x="28" y="186" width="16" height="8" rx="2" />
+                <rect x="28" y="221" width="16" height="8" rx="2" />
+                <rect x="28" y="256" width="16" height="8" rx="2" />
+                <rect x="28" y="291" width="16" height="8" rx="2" />
+                <!-- Right pins (35px pitch, centered on rows at y=120, 190, 260) -->
+                <rect x="376" y="81" width="16" height="8" rx="2" />
                 <rect x="376" y="116" width="16" height="8" rx="2" />
-                <rect x="376" y="154" width="16" height="8" rx="2" />
-                <rect x="376" y="192" width="16" height="8" rx="2" />
-                <rect x="376" y="230" width="16" height="8" rx="2" />
-                <rect x="376" y="268" width="16" height="8" rx="2" />
-                <rect x="376" y="302" width="16" height="8" rx="2" />
+                <rect x="376" y="151" width="16" height="8" rx="2" />
+                <rect x="376" y="186" width="16" height="8" rx="2" />
+                <rect x="376" y="221" width="16" height="8" rx="2" />
+                <rect x="376" y="256" width="16" height="8" rx="2" />
+                <rect x="376" y="291" width="16" height="8" rx="2" />
                 <!-- Top pins -->
                 <rect x="98" y="18" width="8" height="16" rx="2" />
                 <rect x="148" y="18" width="8" height="16" rx="2" />
@@ -186,20 +186,20 @@
                 <rect x="298" y="346" width="8" height="16" rx="2" />
               </g>
 
-              <!-- Routing traces -->
+              <!-- Routing traces (aligned dead-center to pins, blocks & core) -->
               <g class="die-traces" aria-hidden="true">
                 <path d="M168 120 L210 120 L210 156" data-trace="logic" />
-                <path d="M252 120 L210 120" data-trace="vlsi" />
+                <path d="M252 120 L210 120 L210 156" data-trace="vlsi" />
                 <path d="M168 190 L176 190" data-trace="circuits" />
                 <path d="M244 190 L252 190" data-trace="semi" />
                 <path d="M168 260 L210 260 L210 224" data-trace="code" />
-                <path d="M252 260 L210 260" data-trace="edu" />
+                <path d="M252 260 L210 260 L210 224" data-trace="edu" />
                 <path d="M44 120 L78 120" data-trace="logic" />
                 <path d="M376 120 L342 120" data-trace="vlsi" />
-                <path d="M44 196 L78 196" data-trace="circuits" />
-                <path d="M376 196 L342 196" data-trace="semi" />
-                <path d="M44 268 L78 268" data-trace="code" />
-                <path d="M376 268 L342 268" data-trace="edu" />
+                <path d="M44 190 L78 190" data-trace="circuits" />
+                <path d="M376 190 L342 190" data-trace="semi" />
+                <path d="M44 260 L78 260" data-trace="code" />
+                <path d="M376 260 L342 260" data-trace="edu" />
               </g>
 
               <!-- Central core label -->
@@ -1038,6 +1038,6 @@
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
