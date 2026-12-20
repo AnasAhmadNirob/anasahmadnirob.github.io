@@ -297,6 +297,22 @@ code {
   flex-shrink: 0;
 }
 
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--accent-border);
+  background: #0a0e17;
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.06);
+  border-color: var(--accent);
+}
+
 .brand-chip {
   color: var(--accent);
   display: grid;
@@ -323,10 +339,11 @@ code {
 }
 
 .nav-link {
-  padding: 0.45rem 0.85rem;
+  padding: 0.42rem 0.72rem;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.87rem;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.2s, background-color 0.2s;
 }
 
@@ -2408,6 +2425,109 @@ code {
   margin-left: 0.2rem;
 }
 
+/* Academic Lab Experience Grid (inside #experience) */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.exp-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.exp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.exp-idx {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.exp-card h3 {
+  margin: 0.1rem 0 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.exp-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* Certificates Launcher Preview (on index.html) */
+.cert-launcher {
+  background:
+    radial-gradient(circle at right center, var(--accent-teal-soft), transparent 58%),
+    var(--surface);
+}
+
+.clp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.clp-thumbs img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Section Pop Micro-Interaction when navigating to a segment */
+@keyframes sectionPop {
+  0% {
+    transform: scale(1);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  38% {
+    transform: scale(1.012);
+    box-shadow: inset 0 0 0 1px var(--accent-border), 0 0 34px var(--accent-soft);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+.is-popped > .container {
+  border-radius: var(--radius-lg);
+  animation: sectionPop 0.58s var(--ease);
+}
+
+.is-popped .section-title {
+  color: var(--accent);
+  transition: color 0.35s var(--ease);
+}
+
 /* Homepage Certificates Gallery (inside #certifications) */
 .cert-group + .cert-group {
   margin-top: clamp(2.25rem, 4vw, 3rem);
@@ -2582,7 +2702,8 @@ code {
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .focus-grid,
-  .verilog-stats {
+  .verilog-stats,
+  .exp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2615,7 +2736,7 @@ code {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 960px) {
   .site-header .nav-inner {
     width: calc(100% - 2rem);
     gap: 0.75rem;
@@ -2671,7 +2792,9 @@ code {
     margin-left: 0;
     text-align: center;
   }
+}
 
+@media (max-width: 780px) {
   .pillar-row,
   .initiatives-grid,
   .projects-grid,
@@ -2680,6 +2803,7 @@ code {
   .cert-grid-tech,
   .cert-grid-prof,
   .skills-grid,
+  .exp-grid,
   .form-row {
     grid-template-columns: 1fr;
   }

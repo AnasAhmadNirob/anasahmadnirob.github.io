@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initNavigation();
   initScrollEffects();
+  initSectionPop();
   initDieDiagram();
   initFocusFilter();
   initContactSection();
@@ -220,6 +221,37 @@ function initScrollEffects() {
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+}
+
+/* ---------- Subtle Section Pop on Navigation ---------- */
+function initSectionPop() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let popTimer = null;
+  const triggerPop = (id) => {
+    if (!id || id === "top" || id === "main") return;
+    const sec = document.getElementById(id);
+    if (!sec) return;
+    document.querySelectorAll(".is-popped").forEach((el) => el.classList.remove("is-popped"));
+    // Force reflow so repeating the same anchor replays the pop cleanly
+    void sec.offsetWidth;
+    sec.classList.add("is-popped");
+    clearTimeout(popTimer);
+    popTimer = setTimeout(() => sec.classList.remove("is-popped"), 700);
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const hash = link.getAttribute("href");
+      if (!hash || hash.length < 2) return;
+      const targetId = hash.slice(1);
+      setTimeout(() => triggerPop(targetId), 260);
+    });
+  });
+
+  if (window.location.hash && window.location.hash.length > 1) {
+    setTimeout(() => triggerPop(window.location.hash.slice(1)), 320);
   }
 }
 

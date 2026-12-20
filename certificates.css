@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Certificates Page — View-Only Image Gallery Styles
+   Extends styles.css design tokens & Dark Wafer / Light Drafting Paper themes
+   ========================================================================== */
+
+.cert-page-hero {
+  padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(2rem, 4vw, 2.75rem);
+  background:
+    radial-gradient(ellipse 55% 65% at 76% 24%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 45% 55% at 20% 82%, var(--accent-teal-soft), transparent 72%),
+    var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+.cert-breadcrumb a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.cert-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+}
+
+.cert-page-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.8vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.cert-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.cert-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.cert-pill strong {
+  color: var(--accent);
+}
+
+/* Image preview & open button (no download link) */
+.cert-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0.65rem;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  cursor: zoom-in;
+  overflow: hidden;
+  text-align: left;
+}
+
+.cert-img-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: calc(var(--radius-sm) - 2px);
+  border: 1px solid var(--border);
+  transition: transform 0.28s var(--ease);
+}
+
+.cert-home-card:hover .cert-img-btn img {
+  transform: scale(1.015);
+}
+
+.cert-protected-img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.cert-open-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: opacity 0.2s;
+}
+
+.cert-open-btn:hover {
+  opacity: 0.82;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Lightbox modal */
+.cert-modal-panel {
+  width: min(100%, 980px);
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-modal-img-wrap {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  padding: 0.65rem;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.cert-modal-img-wrap img {
+  width: 100%;
+  max-height: 68svh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cert-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cert-back-cta {
+  margin-top: 2.75rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-border);
+  background:
+    radial-gradient(circle at right center, var(--accent-soft), transparent 55%),
+    var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.cert-back-cta h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.cert-back-cta p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.cert-cta-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+@media (max-width: 780px) {
+  .cert-hero-row {
+    align-items: flex-start;
+  }
+}

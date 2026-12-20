@@ -21,9 +21,10 @@ Designed with a **Silicon Lab Notebook / Hardware Foundry** aesthetic tailored t
 - **Animated Circuit-Trace Hero Canvas** — Subtle HTML5 Canvas background with moving signal pulses that pauses when the tab is hidden and respects `prefers-reduced-motion`.
 - **About & Profile Datasheet** — Biodata narrative paired with an IC datasheet-style summary card.
 - **Filterable Focus Areas & Skills Toolchain** — Eight core interests with category filtering, plus a clearly separated **Current Skills** vs. **Active Learning Interests** block (HDL, Programming, Simulation, Development, Hardware — no fake percentages).
-- **Logic Workbench Launcher** — Section 03 preview card linking directly to the standalone interactive lab page (`workbench.html`).
-- **Projects & Verilog HDL Launcher** — Section 04 preview card linking directly to the dedicated projects page (`projects.html`) and its Verilog HDL section (`projects.html#verilog`).
-- **Certificates Section (`#certifications`)** — Displays all five original certificates grouped into **Technical Certificates** (Maven Silicon & EDA Academy — prioritized) and **Professional Development** (CQPS), with crisp first-page PNG previews opening the original PDFs in a new tab.
+- **Academic Lab Experience (`#experience`)** — Covers Signal Processing Lab, C Programming Lab, C++ Lab, Digital Electronics Lab, and Analog Electronics Lab at KUET ECE.
+- **Logic Workbench Launcher** — Section 04 preview card linking directly to `workbench.html`.
+- **Projects & Verilog HDL Launcher** — Section 05 preview card linking directly to `projects.html` and `projects.html#verilog`.
+- **Certificates Launcher (`#certifications`)** — Section 06 preview card linking to the dedicated view-only image gallery at `certificates.html`.
 - **Education, Leadership & Entrepreneurship** — KUET ECE academic stage, **NeoLearnia** educational startup involvement, and collaborative philosophy.
 - **Working Contact Section** — Clickable `mailto:` address, one-click clipboard copy button, configured GitHub/LinkedIn/Facebook links, CV slot (`assets/documents/Anas_Ahmad_Nirob_CV.pdf`), and a validated contact form powered by [FormSubmit](https://formsubmit.co/) with automatic `mailto:` fallback when opened locally (`file://`) or offline.
 
@@ -33,7 +34,10 @@ A dedicated page organized into three sections:
 - **Verilog HDL Projects (`#verilog`)** — Filterable catalog of all 42 design + testbench pairs (84 `.v` files) from [Verilog-HDL-Initial-Stage](https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage), grouped into Combinational, Arithmetic, Sequential & Counters, and Code & Display with direct GitHub folder links and Icarus Verilog / GTKWave workflow reference.
 - **Programming Projects (`#programming`)** — `Snake_Water_Gun` (C), `BankingSystem` (C), `anasahmadnirob.github.io`, and `Verilog-HDL-Initial-Stage`, plus a link to the `AnasAhmadNirob` profile README.
 
-### 3. Digital Logic Workbench (`workbench.html`)
+### 3. Certificates Gallery (`certificates.html`)
+A dedicated view-only image gallery grouped into **Technical Certificates** (Maven Silicon & EDA Academy) and **Professional Development** (CQPS). Clicking any card or **View Certificate** opens a full-size image lightbox with downloads disabled (no PDF links exposed).
+
+### 4. Digital Logic Workbench (`workbench.html`)
 A dedicated interactive page built for exploring core digital logic gates **and** extended building blocks:
 - **7 Logic Gates** — `AND` (`7408`), `OR` (`7432`), `NOT` (`7404`), `XOR` (`7486`), `NAND` (`7400`), `NOR` (`7402`), and `XNOR` (`74266`), automatically switching to a single-input layout for `NOT`.
 - **10 Extended Module Simulators** — Half Adder, Full Adder, 4×1 Multiplexer, 2×4 Decoder, SR / JK / D / T Flip-Flops, 4-bit Bidirectional Counter, and 4-bit Shift Register.
@@ -117,7 +121,7 @@ const PROFILE_CONFIG = {
 - **Theme Colors:** Adjust the CSS custom properties in `:root` (Dark Wafer) and `[data-theme="light"]` (Light Drafting Paper) inside `styles.css`.
 - **Certificates & CV:** All five original certificate PDFs are stored in `assets/certificates/` with matching first-page PNG previews in `assets/images/certificates/`. For your CV, place `Anas_Ahmad_Nirob_CV.pdf` inside `assets/documents/` and set `social.scholar: "assets/documents/Anas_Ahmad_Nirob_CV.pdf"` in `script.js`.
 - **GitHub Pages Deployment:** Push to the `main` branch of `AnasAhmadNirob/anasahmadnirob.github.io` — GitHub Pages serves all static HTML/CSS/JS/PNG/PDF files directly with zero build step.
-- **Cache Busting:** All HTML pages load `styles.css?v=6`. Increment the query parameter (`?v=7`, etc.) after major stylesheet updates so returning visitors immediately receive fresh styles.
+- **Cache Busting:** All HTML pages load `styles.css?v=7`. Increment the query parameter (`?v=8`, etc.) after major stylesheet updates so returning visitors immediately receive fresh styles.
 
 ---
 
