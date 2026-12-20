@@ -11,8 +11,9 @@ const PROFILE_CONFIG = {
   email: "anasahmadnirob21@gmail.com",
   formEndpoint: "https://formsubmit.co/ajax/anasahmadnirob21@gmail.com",
   social: {
-    github: "",    // e.g. "https://github.com/your-username"
-    linkedin: "",  // e.g. "https://linkedin.com/in/your-username"
+    github: "https://github.com/AnasAhmadNirob?tab=repositories",
+    linkedin: "https://www.linkedin.com/in/anas-ahmad-nirob-436a74371/",
+    facebook: "https://www.facebook.com/share/1R6xAiuyR5/",
     scholar: ""    // e.g. "assets/Md-Anas-Ahmad-Nirob-CV.pdf"
   }
 };
@@ -22,22 +23,22 @@ const PROFILE_CONFIG = {
  */
 const DIE_BLOCKS = {
   logic: {
-    id: "BLOCK 01 // LOGIC",
-    bus: "HARDWARE",
-    title: "Digital Logic Design",
-    desc: "Boolean algebra, combinational & sequential circuits, and structured digital thinking that bridges abstract theory to silicon hardware."
+    id: "BLOCK 01 // RTL & LOGIC",
+    bus: "VERILOG HDL",
+    title: "Digital Logic & Verilog HDL",
+    desc: "42 Verilog design & testbench pairs covering gates, MUX/DEMUX, adders, flip-flops, shift registers, counters, and LFSR — simulated via Icarus Verilog & GTKWave."
   },
   vlsi: {
     id: "BLOCK 02 // VLSI",
     bus: "SILICON",
-    title: "VLSI & IC Architecture",
-    desc: "Developing a chip-level mindset around Very-Large-Scale Integration, transistor networks, and scalable digital system design."
+    title: "VLSI, ASIC & Digital IC Design",
+    desc: "Developing a chip-level mindset from RTL modeling toward SystemVerilog verification, FPGA prototyping, STA, and scalable ASIC/VLSI architecture."
   },
   circuits: {
     id: "BLOCK 03 // CIRCUITS",
     bus: "ANALOG / MIXED",
     title: "Circuit Design & Electronics",
-    desc: "Exploring foundational electronic components, schematic analysis, and turning circuit theory into dependable practical prototypes."
+    desc: "Exploring foundational electronic components, schematic simulation in Proteus, and turning circuit theory into dependable practical prototypes."
   },
   semi: {
     id: "BLOCK 04 // DEVICES",
@@ -49,7 +50,7 @@ const DIE_BLOCKS = {
     id: "BLOCK 05 // COMPUTE",
     bus: "SOFTWARE",
     title: "Programming & Problem-Solving",
-    desc: "Using structured programming and algorithmic thinking to support engineering work, explore ideas, and solve real problems."
+    desc: "Building structured programs in C and C++, learning Python, and exploring Arduino — with console C projects hosted on GitHub."
   },
   edu: {
     id: "BLOCK 06 // IMPACT",
@@ -60,47 +61,72 @@ const DIE_BLOCKS = {
 };
 
 /**
- * Engineering track modal data — replace or expand with completed builds anytime.
+ * GitHub repository modal data — synced with github.com/AnasAhmadNirob.
  */
 const PROJECT_TRACKS = {
-  "logic-builds": {
-    status: "In Exploration",
-    category: "Digital Systems",
-    title: "Combinational & Sequential Logic Builds",
-    summary: "A hands-on academic track focused on moving from Boolean equations and Karnaugh maps to verified digital building blocks and state-driven circuits.",
+  "verilog-repo": {
+    status: "Active Repo · MIT",
+    category: "Verilog HDL",
+    title: "Verilog-HDL-Initial-Stage",
+    summary: "An expanding collection of 42 Verilog HDL design and testbench pairs (84 total .v files) developed while mastering combinational, arithmetic, sequential, and code-conversion digital design.",
     topics: [
-      "Logic gate minimization and combinational building blocks (adders, MUX, decoders)",
-      "Flip-flops, counters, registers, and synchronous timing intuition",
-      "Finite state machine (FSM) design for structured control logic",
-      "Simulation-first verification before breadboard or FPGA prototyping"
+      "Combinational & bus logic: 8-bit ALU (carry/zero flags), 4×1 MUX, 1×4 DEMUX, 2×4 decoder, 4×2 priority encoder (casez), 8-bit even/odd parity generators & checkers, and vector/scalar gates",
+      "Arithmetic: 4-bit structural Ripple Carry Adder, 4-bit Carry Look-Ahead Adder (g/p equations), 4-bit BCD Adder (+6 correction), and 8-bit 2's complement subtractor",
+      "Sequential: D/JK/SR/T flip-flops, NAND SR latch, SISO/SIPO/PISO/PIPO shift registers, 8-bit universal shift register, 8-bit left/right barrel shifters, and 8-bit LFSR",
+      "Counters & conversion: Async/Sync Up, Down, Up/Down & Ripple counters, parameterized MOD-N bidirectional counter, Ring & Johnson counters, Binary↔Gray converters, and BCD-to-7-segment decoder"
     ],
-    next: "Update this slot in script.js with schematics, simulation snapshots, and repository links as lab builds are completed."
+    nextLabel: "Simulation Workflow",
+    next: "All 42 designs include dedicated testbenches; 34 include $dumpfile VCD generation for GTKWave waveform inspection using Icarus Verilog.",
+    repoUrl: "https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage",
+    repoLabel: "Open Verilog Repository ↗"
   },
-  "vlsi-track": {
-    status: "Academic Focus",
-    category: "VLSI & Silicon",
-    title: "Semiconductor & VLSI Foundations",
-    summary: "Building durable fundamentals in semiconductor device physics and CMOS digital design to prepare for future integrated circuit exploration and research.",
+  "portfolio-repo": {
+    status: "Live Site · MIT",
+    category: "HTML / CSS / JS",
+    title: "anasahmadnirob.github.io",
+    summary: "Zero-dependency personal portfolio website showcasing my KUET ECE background, Verilog HDL library, GitHub repositories, and a standalone Digital Logic Workbench.",
     topics: [
-      "Core semiconductor physics: carriers, junctions, and MOSFET behavior",
-      "CMOS inverter characteristics, logic families, and switching trade-offs",
-      "Introduction to RTL thinking and structured digital IC workflows",
-      "Connecting circuit-level decisions to power, area, and speed"
+      "Dual Dark Wafer & Light Drafting Paper themes persisted via localStorage across pages",
+      "Interactive Silicon Die block diagram and animated circuit-trace HTML5 canvas hero",
+      "Standalone Digital Logic Workbench (workbench.html) with 7 TTL gates, clickable truth tables, oscilloscope timing canvas, and keyboard shortcuts",
+      "Validated FormSubmit contact form with honeypot spam guard and automatic mailto: fallback"
     ],
-    next: "Add coursework notes, simulation results, or mini-projects once completed to turn this track into a portfolio case study."
+    nextLabel: "Live Site & Source",
+    next: "Hosted statically via GitHub Pages with clean semantic HTML, CSS custom properties, and pure vanilla JavaScript.",
+    repoUrl: "https://github.com/AnasAhmadNirob/anasahmadnirob.github.io",
+    repoLabel: "View Portfolio Source ↗"
   },
-  "edu-initiative": {
-    status: "Ongoing Initiative",
-    category: "Education & Community",
-    title: "Accessible Learning Initiatives",
-    summary: "An ongoing commitment to making technical and foundational learning more accessible, clearer, and more engaging for fellow students.",
+  "snake-repo": {
+    status: "CSE-1210 Project",
+    category: "C Programming",
+    title: "Snake_Water_Gun",
+    summary: "A modular, menu-driven 5-round console game written in C as part of the university CSE-1210 course, pairing classic game logic with structs, pointers, and file I/O.",
     topics: [
-      "Breaking complex concepts into intuitive, visual explanations",
-      "Fostering curiosity, peer collaboration, and active problem-solving",
-      "Applying entrepreneurial thinking to improve learning experiences",
-      "Growing through teamwork, mentorship, and shared accountability"
+      "Structured modular design across playgame(), result(), updatescore(), showscore(), gamerules(), and ASCII title()",
+      "Tracks player and computer scores with a C struct updated via pointer (call by reference)",
+      "Uses rand() seeded with time(0) for randomized computer moves across 5-round matches",
+      "Reads rules from Game_Rules.txt and appends timestamped match history to score.txt"
     ],
-    next: "Link study resources, initiative pages, or community milestones here as they grow."
+    nextLabel: "Source Repository",
+    next: "Includes snake_water_gun.c, Game_Rules.txt, README documentation, and MIT license. Compile with gcc snake_water_gun.c -o game.",
+    repoUrl: "https://github.com/AnasAhmadNirob/Snake_Water_Gun",
+    repoLabel: "Open Snake_Water_Gun ↗"
+  },
+  "banking-repo": {
+    status: "Console App",
+    category: "C Programming",
+    title: "BankingSystem",
+    summary: "A console-based ATM and banking simulation in C practicing conditionals, switch-case menus, operators, and integer/floating-point state management.",
+    topics: [
+      "Password-gated entry prompt (PIN check) with retry loop",
+      "Interactive menu supporting balance inquiry, deposits, and withdrawals",
+      "Validates sufficient balance before completing withdrawals and formats currency to two decimal places",
+      "Includes old-password verification and confirmation flow for changing the PIN"
+    ],
+    nextLabel: "Source Repository",
+    next: "Single-file implementation (BankingSystem.c) demonstrating core C control-flow fundamentals.",
+    repoUrl: "https://github.com/AnasAhmadNirob/BankingSystem",
+    repoLabel: "Open BankingSystem ↗"
   }
 };
 
@@ -111,6 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initDieDiagram();
   initFocusFilter();
+  initVerilogFilter();
   initTrackModal();
   initContactSection();
   initCircuitCanvas();
@@ -331,7 +358,50 @@ function initFocusFilter() {
   });
 }
 
-/* ---------- Project Track Modal ---------- */
+/* ---------- Verilog HDL Module Filter ---------- */
+function initVerilogFilter() {
+  const filterBtns = document.querySelectorAll("[data-vfilter]");
+  const cards = document.querySelectorAll("#verilogGrid .verilog-card");
+  const countEl = document.getElementById("verilogCount");
+  if (!filterBtns.length || !cards.length) return;
+
+  const pairCounts = {
+    all: 42,
+    combinational: 13,
+    arithmetic: 4,
+    sequential: 22,
+    conversion: 3
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.vfilter;
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      let visibleGroups = 0;
+      cards.forEach((card) => {
+        const match = target === "all" || card.dataset.vcat === target;
+        card.classList.toggle("is-hidden", !match);
+        if (match) {
+          card.classList.add("is-visible");
+          visibleGroups++;
+        }
+      });
+
+      if (countEl) {
+        const pairs = pairCounts[target] ?? visibleGroups;
+        countEl.textContent = `Showing ${visibleGroups} groups · ${pairs} design+TB pairs`;
+      }
+    });
+  });
+}
+
+/* ---------- Project / Repository Modal ---------- */
 function initTrackModal() {
   const modal = document.getElementById("trackModal");
   const closeBtn = document.getElementById("modalClose");
@@ -340,7 +410,10 @@ function initTrackModal() {
   const titleEl = document.getElementById("modalTitle");
   const summaryEl = document.getElementById("modalSummary");
   const topicsEl = document.getElementById("modalTopics");
+  const nextLabelEl = document.getElementById("modalNextLabel");
   const nextEl = document.getElementById("modalNext");
+  const actionsEl = document.getElementById("modalActions");
+  const repoLinkEl = document.getElementById("modalRepoLink");
 
   if (!modal) return;
 
@@ -356,7 +429,18 @@ function initTrackModal() {
     titleEl.textContent = data.title;
     summaryEl.textContent = data.summary;
     topicsEl.innerHTML = data.topics.map((t) => `<li>${t}</li>`).join("");
+    if (nextLabelEl) nextLabelEl.textContent = data.nextLabel || "Notes";
     nextEl.textContent = data.next;
+
+    if (actionsEl && repoLinkEl) {
+      if (data.repoUrl) {
+        repoLinkEl.setAttribute("href", data.repoUrl);
+        repoLinkEl.textContent = data.repoLabel || "Open on GitHub ↗";
+        actionsEl.hidden = false;
+      } else {
+        actionsEl.hidden = true;
+      }
+    }
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";

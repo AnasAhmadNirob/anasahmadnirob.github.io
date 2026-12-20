@@ -3,6 +3,7 @@
 A clean, responsive personal portfolio website built with **pure HTML5, CSS3, and vanilla JavaScript** — zero frameworks, zero build tools, and instant static deployment on GitHub Pages.
 
 - **Live Site:** [https://anasahmadnirob.github.io](https://anasahmadnirob.github.io)
+- **GitHub Profile:** [https://github.com/AnasAhmadNirob?tab=repositories](https://github.com/AnasAhmadNirob?tab=repositories)
 - **Repository:** [https://github.com/AnasAhmadNirob/anasahmadnirob.github.io](https://github.com/AnasAhmadNirob/anasahmadnirob.github.io)
 - **License:** [MIT](./LICENSE)
 
@@ -21,9 +22,10 @@ Designed with a **Silicon Lab Notebook / Hardware Foundry** aesthetic tailored t
 - **About & Profile Datasheet** — Biodata narrative paired with an IC datasheet-style summary card.
 - **Filterable Focus Areas** — Eight core interests (`Electronics`, `Digital Logic Design`, `Circuit Design`, `Semiconductor Technology`, `VLSI`, `Programming`, `Entrepreneurship`, and `Education & Leadership`) with category filtering.
 - **Logic Workbench Launcher** — Section 03 preview card linking directly to the standalone interactive lab page.
-- **Engineering Tracks Modal** — Expandable cards showcasing active learning tracks, ready to be replaced with completed builds and repositories.
+- **Verilog HDL Library (`#verilog`)** — Filterable catalog of all 42 design + testbench pairs (84 `.v` files) from [Verilog-HDL-Initial-Stage](https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage), grouped into Combinational, Arithmetic, Sequential & Counters, and Code & Display with direct GitHub folder links and simulation command reference.
+- **GitHub Repositories & Modals (`#journey`)** — Live cards and detail modals for `Verilog-HDL-Initial-Stage`, `anasahmadnirob.github.io`, `Snake_Water_Gun`, and `BankingSystem`, plus a link to the `AnasAhmadNirob` profile README.
 - **Education, Leadership & Philosophy** — Dedicated pillars section and editorial quote band.
-- **Working Contact Section** — Clickable `mailto:` address, one-click clipboard copy button, and a validated contact form powered by [FormSubmit](https://formsubmit.co/) with automatic `mailto:` fallback when opened locally (`file://`) or offline.
+- **Working Contact Section** — Clickable `mailto:` address, one-click clipboard copy button, configured GitHub/LinkedIn/Facebook links, and a validated contact form powered by [FormSubmit](https://formsubmit.co/) with automatic `mailto:` fallback when opened locally (`file://`) or offline.
 
 ### 2. Digital Logic Workbench (`workbench.html`)
 A dedicated interactive page built for exploring core digital logic gates:
@@ -80,17 +82,18 @@ const PROFILE_CONFIG = {
   email: "anasahmadnirob21@gmail.com",
   formEndpoint: "https://formsubmit.co/ajax/anasahmadnirob21@gmail.com",
   social: {
-    github: "",    // Add your GitHub profile URL
-    linkedin: "",  // Add your LinkedIn profile URL
-    scholar: ""    // Add your CV path or profile URL
+    github: "https://github.com/AnasAhmadNirob?tab=repositories",
+    linkedin: "https://www.linkedin.com/in/anas-ahmad-nirob-436a74371/",
+    facebook: "https://www.facebook.com/share/1R6xAiuyR5/",
+    scholar: ""    // Optional: add your CV path or profile URL
   }
 };
 ```
 
-- **Projects & Tracks:** Edit `PROJECT_TRACKS` in `script.js` to replace placeholder milestones with completed labs, repository links, and screenshots.
+- **Projects & Repositories:** Edit `PROJECT_TRACKS` in `script.js` to update modal summaries, topics, or add new repositories as they ship.
 - **Contact Form Activation:** On the first submission from a live `http://` or `https://` origin, FormSubmit sends a one-time confirmation email to `anasahmadnirob21@gmail.com`. Confirm it once to activate direct inbox delivery.
 - **Theme Colors:** Adjust the CSS custom properties in `:root` (Dark Wafer) and `[data-theme="light"]` (Light Drafting Paper) inside `styles.css`.
-- **Cache Busting:** Both HTML pages load `styles.css?v=2`. Increment the query parameter (`?v=3`, etc.) after major stylesheet updates so returning visitors immediately receive fresh styles.
+- **Cache Busting:** Both HTML pages load `styles.css?v=3`. Increment the query parameter (`?v=4`, etc.) after major stylesheet updates so returning visitors immediately receive fresh styles.
 
 ---
 
@@ -117,7 +120,9 @@ const PROFILE_CONFIG = {
 ## Contact
 
 - **Name:** Md. Anas Ahmad Nirob
-- **Affiliation:** B.Sc. in Electronics and Communication Engineering (ECE), KUET, Bangladesh
+- **Affiliation:** B.Sc. in Electronics and Communication Engineering (ECE), KUET, Bangladesh (2nd Year, 2.2)
+- **GitHub:** [github.com/AnasAhmadNirob](https://github.com/AnasAhmadNirob?tab=repositories)
+- **LinkedIn:** [linkedin.com/in/anas-ahmad-nirob-436a74371](https://www.linkedin.com/in/anas-ahmad-nirob-436a74371/)
 - **Email:** [anasahmadnirob21@gmail.com](mailto:anasahmadnirob21@gmail.com)
 
 ---

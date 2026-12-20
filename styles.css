@@ -868,6 +868,17 @@ code {
   color: var(--text);
 }
 
+.ds-link {
+  color: var(--accent);
+  transition: opacity 0.2s;
+}
+
+.ds-link:hover {
+  opacity: 0.82;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .datasheet-footer {
   margin-top: 1.2rem;
 }
@@ -1265,11 +1276,244 @@ code {
   color: var(--text-soft);
 }
 
-/* Projects / Tracks */
+/* Verilog HDL Repository Showcase */
+.verilog-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.verilog-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.vstat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.vstat-num {
+  font-family: var(--font-mono);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.vstat-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.vstat-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+.verilog-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.verilog-count {
+  color: var(--text-muted);
+}
+
+.verilog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.verilog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.verilog-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.verilog-card.is-hidden {
+  display: none;
+}
+
+.vc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vc-cat {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.vc-cat.is-teal {
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+  border-color: var(--accent-teal-border);
+}
+
+.vc-cat.is-amber {
+  background: rgba(122, 162, 247, 0.13);
+  color: #7aa2f7;
+  border-color: rgba(122, 162, 247, 0.35);
+}
+
+[data-theme="light"] .vc-cat.is-amber {
+  background: rgba(47, 100, 199, 0.1);
+  color: #2f64c7;
+  border-color: rgba(47, 100, 199, 0.32);
+}
+
+.verilog-card h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1.03rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.verilog-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.verilog-card p code {
+  font-size: 0.82em;
+  padding: 0.08em 0.34em;
+}
+
+.vc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.55rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.vc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-soft);
+}
+
+.vc-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.vc-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vc-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  padding-top: 0.55rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.vc-sublinks a {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--accent);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.vc-sublinks a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.workflow-bar {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.workflow-copy p {
+  margin: 0.28rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.workflow-cmd {
+  font-size: 0.8rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--accent-teal);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Projects / Repositories */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+.repo-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .project-card {
@@ -1322,6 +1566,14 @@ code {
 
 .pv-edu {
   background: radial-gradient(circle at 50% 80%, var(--accent-soft), transparent 68%), var(--bg-alt);
+}
+
+.pv-bank {
+  background: radial-gradient(circle at 70% 75%, var(--accent-teal-soft), transparent 65%), var(--bg-alt);
+}
+
+.pv-bank .pv-symbol {
+  color: var(--accent-teal);
 }
 
 .pv-badge {
@@ -1410,6 +1662,49 @@ code {
 
 .text-link:hover {
   gap: 0.65rem;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.repo-ext-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.repo-ext-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.inline-ext {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.inline-ext:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.modal-actions {
+  margin-top: 1rem;
+}
+
+.modal-actions[hidden] {
+  display: none;
 }
 
 .slot-note {
@@ -1976,7 +2271,12 @@ code {
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
-  .focus-grid {
+  .focus-grid,
+  .verilog-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .verilog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2053,6 +2353,8 @@ code {
   .pillar-row,
   .initiatives-grid,
   .projects-grid,
+  .repo-grid,
+  .verilog-grid,
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -2076,7 +2378,8 @@ code {
 }
 
 @media (max-width: 560px) {
-  .focus-grid {
+  .focus-grid,
+  .verilog-stats {
     grid-template-columns: 1fr;
   }
 
