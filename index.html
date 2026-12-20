@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -319,53 +319,74 @@
             </div>
           </div>
 
-          <!-- Datasheet Profile Card -->
-          <aside class="datasheet reveal" aria-label="Profile Datasheet">
-            <div class="datasheet-head">
-              <span class="mono-tag">SPEC SHEET // AN-ECE</span>
-              <span class="badge-live">Active Student</span>
-            </div>
-
-            <dl class="datasheet-list">
-              <div class="ds-row">
-                <dt>Full Name</dt>
-                <dd>Md. Anas Ahmad Nirob</dd>
+          <!-- Portrait Column -->
+          <div class="about-portrait-col reveal">
+            <figure class="about-portrait">
+              <div class="portrait-frame">
+                <img
+                  src="assets/images/profile-portrait.jpg"
+                  alt="Portrait of Md. Anas Ahmad Nirob, ECE undergraduate at KUET"
+                  width="1600"
+                  height="1600"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div class="portrait-vignette" aria-hidden="true"></div>
               </div>
-              <div class="ds-row">
-                <dt>Degree &amp; Stage</dt>
-                <dd>B.Sc. in ECE · 2nd Year, 2nd Term (2.2) · 2025–Present</dd>
-              </div>
-              <div class="ds-row">
-                <dt>Institution</dt>
-                <dd>Khulna University of Engineering &amp; Technology (KUET)</dd>
-              </div>
-              <div class="ds-row">
-                <dt>Location</dt>
-                <dd>Khulna, Bangladesh</dd>
-              </div>
-              <div class="ds-row">
-                <dt>Current Skills</dt>
-                <dd>Verilog HDL, C, C++, Icarus Verilog, GTKWave, Proteus, Git/GitHub, Arduino</dd>
-              </div>
-              <div class="ds-row">
-                <dt>Learning Interests</dt>
-                <dd>SystemVerilog, FPGA, Computer Architecture, Digital IC, VLSI &amp; Embedded Systems</dd>
-              </div>
-              <div class="ds-row">
-                <dt>GitHub</dt>
-                <dd><a class="ds-link" href="https://github.com/AnasAhmadNirob?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/AnasAhmadNirob ↗</a></dd>
-              </div>
-              <div class="ds-row">
-                <dt>Target Path</dt>
-                <dd>RTL → SystemVerilog → FPGA → ASIC / VLSI</dd>
-              </div>
-            </dl>
-
-            <div class="datasheet-footer">
-              <a href="#contact" class="btn btn-secondary btn-full">Connect With Me</a>
-            </div>
-          </aside>
+              <figcaption class="portrait-caption">
+                <span class="portrait-name">Md. Anas Ahmad Nirob</span>
+                <span class="mono-tag">ECE · KUET · 2.2</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
+
+        <!-- Datasheet Profile Card (preserved in full width for balanced portrait pairing) -->
+        <aside class="datasheet datasheet-wide reveal" aria-label="Profile Datasheet">
+          <div class="datasheet-head">
+            <span class="mono-tag">SPEC SHEET // AN-ECE</span>
+            <span class="badge-live">Active Student</span>
+          </div>
+
+          <dl class="datasheet-list datasheet-grid">
+            <div class="ds-row">
+              <dt>Full Name</dt>
+              <dd>Md. Anas Ahmad Nirob</dd>
+            </div>
+            <div class="ds-row">
+              <dt>Degree &amp; Stage</dt>
+              <dd>B.Sc. in ECE · 2nd Year, 2nd Term (2.2) · 2025–Present</dd>
+            </div>
+            <div class="ds-row">
+              <dt>Institution</dt>
+              <dd>Khulna University of Engineering &amp; Technology (KUET)</dd>
+            </div>
+            <div class="ds-row">
+              <dt>Location</dt>
+              <dd>Khulna, Bangladesh</dd>
+            </div>
+            <div class="ds-row">
+              <dt>Current Skills</dt>
+              <dd>Verilog HDL, C, C++, Icarus Verilog, GTKWave, Proteus, Git/GitHub, Arduino</dd>
+            </div>
+            <div class="ds-row">
+              <dt>Learning Interests</dt>
+              <dd>SystemVerilog, FPGA, Computer Architecture, Digital IC, VLSI &amp; Embedded Systems</dd>
+            </div>
+            <div class="ds-row">
+              <dt>GitHub</dt>
+              <dd><a class="ds-link" href="https://github.com/AnasAhmadNirob?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/AnasAhmadNirob ↗</a></dd>
+            </div>
+            <div class="ds-row">
+              <dt>Target Path</dt>
+              <dd>RTL → SystemVerilog → FPGA → ASIC / VLSI</dd>
+            </div>
+          </dl>
+
+          <div class="datasheet-footer">
+            <a href="#contact" class="btn btn-secondary">Connect With Me</a>
+          </div>
+        </aside>
       </div>
     </section>
 
