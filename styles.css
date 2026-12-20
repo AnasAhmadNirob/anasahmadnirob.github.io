@@ -293,6 +293,8 @@ code {
   gap: 0.65rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-chip {
@@ -353,18 +355,22 @@ code {
 .nav-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .icon-btn {
   width: 40px;
   height: 40px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 
@@ -380,6 +386,8 @@ code {
 .menu-toggle {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
 }
 
@@ -1975,8 +1983,25 @@ code {
 }
 
 @media (max-width: 780px) {
+  .site-header .nav-inner {
+    width: calc(100% - 2rem);
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
   .menu-toggle {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 2;
+  }
+
+  .theme-toggle {
+    order: 1;
   }
 
   .site-nav {
