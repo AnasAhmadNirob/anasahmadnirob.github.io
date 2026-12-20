@@ -13,7 +13,7 @@ A clean, responsive personal portfolio website built with **pure HTML5, CSS3, an
 
 ## About the Site
 
-Designed with a **Silicon Lab Notebook / Hardware Foundry** aesthetic tailored to Electronics and Communication Engineering (ECE) at **Khulna University of Engineering & Technology (KUET), Bangladesh**. It includes two connected pages sharing a unified design system and persistent theme preference.
+Designed with a **Silicon Lab Notebook / Hardware Foundry** aesthetic tailored to Electronics and Communication Engineering (ECE) at **Khulna University of Engineering & Technology (KUET), Bangladesh**. It includes three connected pages sharing a unified design system and persistent theme preference.
 
 ### 1. Portfolio Homepage (`index.html`)
 - **Dual Theme System** — **Dark Wafer** (default) and **Light Drafting Paper** themes persisted across pages using `localStorage` (`anas-portfolio-theme`).
@@ -21,13 +21,17 @@ Designed with a **Silicon Lab Notebook / Hardware Foundry** aesthetic tailored t
 - **Animated Circuit-Trace Hero Canvas** — Subtle HTML5 Canvas background with moving signal pulses that pauses when the tab is hidden and respects `prefers-reduced-motion`.
 - **About & Profile Datasheet** — Biodata narrative paired with an IC datasheet-style summary card.
 - **Filterable Focus Areas** — Eight core interests (`Electronics`, `Digital Logic Design`, `Circuit Design`, `Semiconductor Technology`, `VLSI`, `Programming`, `Entrepreneurship`, and `Education & Leadership`) with category filtering.
-- **Logic Workbench Launcher** — Section 03 preview card linking directly to the standalone interactive lab page.
-- **Verilog HDL Library (`#verilog`)** — Filterable catalog of all 42 design + testbench pairs (84 `.v` files) from [Verilog-HDL-Initial-Stage](https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage), grouped into Combinational, Arithmetic, Sequential & Counters, and Code & Display with direct GitHub folder links and simulation command reference.
-- **GitHub Repositories & Modals (`#journey`)** — Live cards and detail modals for `Verilog-HDL-Initial-Stage`, `anasahmadnirob.github.io`, `Snake_Water_Gun`, and `BankingSystem`, plus a link to the `AnasAhmadNirob` profile README.
+- **Logic Workbench Launcher** — Section 03 preview card linking directly to the standalone interactive lab page (`workbench.html`).
+- **Projects & Verilog HDL Launcher** — Section 04 preview card linking directly to the dedicated projects page (`projects.html`) and its Verilog HDL section (`projects.html#verilog`).
 - **Education, Leadership & Philosophy** — Dedicated pillars section and editorial quote band.
 - **Working Contact Section** — Clickable `mailto:` address, one-click clipboard copy button, configured GitHub/LinkedIn/Facebook links, and a validated contact form powered by [FormSubmit](https://formsubmit.co/) with automatic `mailto:` fallback when opened locally (`file://`) or offline.
 
-### 2. Digital Logic Workbench (`workbench.html`)
+### 2. Projects & Verilog HDL Library (`projects.html`)
+A dedicated page showcasing all public GitHub repositories and the complete Verilog HDL library:
+- **Featured Repositories (`#repos`)** — Cards and detail modals for `Verilog-HDL-Initial-Stage`, `anasahmadnirob.github.io`, `Snake_Water_Gun`, and `BankingSystem`, plus a link to the `AnasAhmadNirob` profile README.
+- **Verilog HDL Projects (`#verilog`)** — Filterable catalog of all 42 design + testbench pairs (84 `.v` files) from [Verilog-HDL-Initial-Stage](https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage), grouped into Combinational, Arithmetic, Sequential & Counters, and Code & Display with direct GitHub folder links and Icarus Verilog / GTKWave workflow reference.
+
+### 3. Digital Logic Workbench (`workbench.html`)
 A dedicated interactive page built for exploring core digital logic gates:
 - **7 Logic Gates** — `AND` (`7408`), `OR` (`7432`), `NOT` (`7404`), `XOR` (`7486`), `NAND` (`7400`), `NOR` (`7402`), and `XNOR` (`74266`), automatically switching to a single-input layout for `NOT`.
 - **Live Signal Propagation** — IEEE-style SVG gate symbols with color-coded active input/output wires, LED indicator, logic voltage readout (`LOW (0V)` / `HIGH (5V)`), and Boolean expression.
@@ -44,7 +48,10 @@ A dedicated interactive page built for exploring core digital logic gates:
 .
 ├── index.html       # Main portfolio webpage
 ├── styles.css       # Shared design tokens, layout, responsive & theme styles
-├── script.js        # Portfolio interactivity, config, modal & contact form logic
+├── script.js        # Portfolio interactivity, config & contact form logic
+├── projects.html    # Standalone Projects & Verilog HDL Library page
+├── projects.css     # Dedicated projects page styling (extends styles.css)
+├── projects.js      # Verilog category filter & repository detail modals
 ├── workbench.html   # Standalone Digital Logic Workbench webpage
 ├── workbench.css    # Dedicated workbench page styling (extends styles.css)
 ├── workbench.js     # Gate simulator, waveform canvas & keyboard shortcuts
@@ -90,10 +97,10 @@ const PROFILE_CONFIG = {
 };
 ```
 
-- **Projects & Repositories:** Edit `PROJECT_TRACKS` in `script.js` to update modal summaries, topics, or add new repositories as they ship.
+- **Projects & Repositories:** Edit `PROJECT_REPOS` in `projects.js` and the cards inside `projects.html` to update modal summaries, Verilog modules, or add new repositories as they ship.
 - **Contact Form Activation:** On the first submission from a live `http://` or `https://` origin, FormSubmit sends a one-time confirmation email to `anasahmadnirob21@gmail.com`. Confirm it once to activate direct inbox delivery.
 - **Theme Colors:** Adjust the CSS custom properties in `:root` (Dark Wafer) and `[data-theme="light"]` (Light Drafting Paper) inside `styles.css`.
-- **Cache Busting:** Both HTML pages load `styles.css?v=3`. Increment the query parameter (`?v=4`, etc.) after major stylesheet updates so returning visitors immediately receive fresh styles.
+- **Cache Busting:** All three HTML pages load `styles.css?v=4`. Increment the query parameter (`?v=5`, etc.) after major stylesheet updates so returning visitors immediately receive fresh styles.
 
 ---
 

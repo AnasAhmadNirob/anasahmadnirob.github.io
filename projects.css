@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Projects & Verilog HDL Library — Dedicated Page Styles
+   Extends styles.css design tokens & Dark Wafer / Light Drafting Paper themes
+   ========================================================================== */
+
+.proj-page-hero {
+  padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(2rem, 4vw, 2.75rem);
+  background:
+    radial-gradient(ellipse 55% 65% at 78% 20%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 45% 55% at 18% 80%, var(--accent-teal-soft), transparent 72%),
+    var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.proj-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+.proj-breadcrumb a {
+  color: var(--accent);
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.proj-breadcrumb a:hover {
+  opacity: 0.8;
+}
+
+.proj-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+}
+
+.proj-page-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.8vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.proj-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.proj-jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.75rem;
+}
+
+.jump-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.jump-pill strong {
+  color: var(--accent);
+}
+
+.jump-pill:hover {
+  border-color: var(--accent-border);
+  color: var(--text);
+}
+
+.card-links-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Back to portfolio CTA banner */
+.proj-back-cta {
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-border);
+  background:
+    radial-gradient(circle at right center, var(--accent-soft), transparent 55%),
+    var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.proj-back-cta h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.proj-back-cta p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  max-width: 58ch;
+}
+
+.proj-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+@media (max-width: 780px) {
+  .proj-hero-row {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="All GitHub projects by Md. Anas Ahmad Nirob — featuring 42 Verilog HDL design &amp; testbench pairs (84 .v files), C programming projects (Snake_Water_Gun, BankingSystem), and this interactive ECE portfolio." />
+  <title>Projects &amp; Verilog HDL Library — Md. Anas Ahmad Nirob</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e11'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='none' stroke='%23d89b56' stroke-width='3'/%3E%3Cpath d='M24 16V8M32 16V8M40 16V8M24 48v8M32 48v8M40 48v8M16 24H8M16 32H8M16 40H8M48 24h8M48 32h8M48 40h8' stroke='%234ec2b6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f1efe9'%3EAN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts with graceful fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="projects.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Reading progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Shared Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Back to Md. Anas Ahmad Nirob Portfolio">
+        <span class="brand-chip" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Anas Nirob<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#focus" class="nav-link">Focus Areas</a></li>
+          <li><a href="workbench.html" class="nav-link">Logic Lab</a></li>
+          <li><a href="projects.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+          <li><a href="index.html#initiatives" class="nav-link">Initiatives</a></li>
+          <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light drafting paper theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Page Hero -->
+    <section class="proj-page-hero">
+      <div class="container">
+        <div class="proj-breadcrumb">
+          <a href="index.html">← Back to Portfolio</a>
+          <span aria-hidden="true">/</span>
+          <span class="mono-tag">PROJECTS</span>
+        </div>
+
+        <div class="proj-hero-row">
+          <div>
+            <span class="section-kicker">GitHub Portfolio</span>
+            <h1 class="proj-page-title">All <span class="hero-accent">Projects</span> &amp; Verilog HDL</h1>
+            <p class="section-subtitle">
+              A complete index of my public GitHub repositories — spanning 42 Verilog HDL design &amp; testbench pairs, C programming coursework, and this interactive ECE portfolio.
+            </p>
+          </div>
+
+          <div class="proj-hero-actions">
+            <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              View GitHub Profile ↗
+            </a>
+            <a href="#verilog" class="btn btn-secondary">Jump to Verilog HDL ↓</a>
+          </div>
+        </div>
+
+        <div class="proj-jump-pills" aria-label="Project sections">
+          <a href="#repos" class="jump-pill"><strong>05</strong> Public Repositories</a>
+          <a href="#verilog" class="jump-pill"><strong>42</strong> Verilog Design+TB Pairs</a>
+          <a href="#verilog" class="jump-pill"><strong>34</strong> GTKWave VCD Traces</a>
+          <a href="#repos" class="jump-pill"><strong>C · Verilog · Web</strong> Stack</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Repositories -->
+    <section class="section" id="repos">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">01 / Repositories</span>
+            <h2 class="section-title">Featured GitHub Repositories</h2>
+            <p class="section-subtitle">
+              All public codebases on <a class="inline-ext" href="https://github.com/AnasAhmadNirob?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/AnasAhmadNirob</a> — click any card to inspect architecture notes and source details.
+            </p>
+          </div>
+          <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            All 5 Repositories ↗
+          </a>
+        </div>
+
+        <div class="projects-grid repo-grid">
+          <article class="project-card">
+            <div class="project-visual pv-vlsi" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">VERILOG · MIT</span>
+              <div class="pv-symbol">RTL / HDL</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill is-teal">Active Repo</span>
+                <span class="mono-tag">84 .v files</span>
+              </div>
+              <h3>Verilog-HDL-Initial-Stage</h3>
+              <p>Collection of 42 Verilog HDL design and testbench pairs covering gates, MUX/DEMUX, ALU, CLA, RCA, BCD adder, flip-flops, shift registers, counters, LFSR, and code converters.</p>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="verilog-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <div class="card-links-right">
+                  <a href="#verilog" class="repo-ext-link">Browse Modules ↓</a>
+                  <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-logic" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">HTML · CSS · JS</span>
+              <div class="pv-symbol">LAB / UI</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Live Site</span>
+                <span class="mono-tag">MIT License</span>
+              </div>
+              <h3>anasahmadnirob.github.io</h3>
+              <p>This responsive ECE portfolio and standalone Digital Logic Workbench featuring 7 interactive gates, clickable truth tables, live timing waveforms, and dual themes.</p>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="portfolio-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <div class="card-links-right">
+                  <a href="workbench.html" class="repo-ext-link">Logic Lab →</a>
+                  <a href="https://github.com/AnasAhmadNirob/anasahmadnirob.github.io" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-edu" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">C · CSE-1210</span>
+              <div class="pv-symbol">main.c</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Course Project</span>
+                <span class="mono-tag">C Language</span>
+              </div>
+              <h3>Snake_Water_Gun</h3>
+              <p>Menu-driven 5-round console game in C using structs, pointers (call by reference), random computer moves, ASCII banner art, and file I/O for rules and score history.</p>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="snake-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <a href="https://github.com/AnasAhmadNirob/Snake_Water_Gun" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-bank" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">C · CONSOLE</span>
+              <div class="pv-symbol">ATM / IO</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Console App</span>
+                <span class="mono-tag">C Language</span>
+              </div>
+              <h3>BankingSystem</h3>
+              <p>Password-protected console ATM program in C implementing balance checks, deposits, withdrawals with insufficient-balance validation, password changes, and menu control flow.</p>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="banking-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <a href="https://github.com/AnasAhmadNirob/BankingSystem" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="slot-note">
+          <span class="mono-tag">PROFILE README</span>
+          <p>
+            Visit my GitHub profile repository (<a class="inline-ext" href="https://github.com/AnasAhmadNirob/AnasAhmadNirob" target="_blank" rel="noopener noreferrer"><code>AnasAhmadNirob/AnasAhmadNirob</code> ↗</a>) for my complete roadmap covering SystemVerilog, FPGA prototyping, STA, and ASIC/VLSI design.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verilog HDL Projects Segment -->
+    <section class="section section-alt" id="verilog">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">02 / Verilog HDL Projects</span>
+            <h2 class="section-title">Verilog-HDL-Initial-Stage</h2>
+            <p class="section-subtitle">
+              Complete module catalog from my Verilog repository — verified with dedicated testbenches in <strong>Icarus Verilog</strong> and inspected via <strong>GTKWave</strong> waveforms.
+            </p>
+          </div>
+
+          <div class="verilog-header-actions">
+            <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              View Repository ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Verified Repository Telemetry -->
+        <div class="verilog-stats" aria-label="Verilog repository statistics">
+          <div class="vstat-card">
+            <span class="vstat-num">42</span>
+            <span class="vstat-label">Design &amp; Testbench Pairs</span>
+            <span class="vstat-sub">84 total .v source files</span>
+          </div>
+          <div class="vstat-card">
+            <span class="vstat-num">34</span>
+            <span class="vstat-label">GTKWave VCD Traces</span>
+            <span class="vstat-sub">Built-in $dumpfile dumps</span>
+          </div>
+          <div class="vstat-card">
+            <span class="vstat-num">3</span>
+            <span class="vstat-label">Modeling Styles</span>
+            <span class="vstat-sub">Gate · Dataflow · Behavioral</span>
+          </div>
+          <div class="vstat-card">
+            <span class="vstat-num">MIT</span>
+            <span class="vstat-label">Open Source Repo</span>
+            <span class="vstat-sub">Icarus Verilog + VS Code</span>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="verilog-filter-row">
+          <div class="filter-bar" role="tablist" aria-label="Filter Verilog HDL modules">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-vfilter="all">All (21)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-vfilter="combinational">Combinational (7)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-vfilter="arithmetic">Arithmetic (4)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-vfilter="sequential">Sequential &amp; Counters (8)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-vfilter="conversion">Code &amp; Display (2)</button>
+          </div>
+          <span class="mono-tag verilog-count" id="verilogCount">Showing 21 groups · 42 design+TB pairs</span>
+        </div>
+
+        <!-- Complete Verilog Module Catalog -->
+        <div class="verilog-grid" id="verilogGrid">
+          <!-- Combinational (7 cards covering 13 design+TB pairs) -->
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">1 module · ALU8</span>
+            </div>
+            <h3>8-Bit ALU</h3>
+            <p>Performs 8 operations selected via <code>sel[2:0]</code>: add, subtract, OR, AND, XOR, bitwise NOT, right shift, and left shift — with <code>carry</code> and <code>zero</code> flags.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Behavioral</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/8Bit%20ALU" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">1 module · mux4</span>
+            </div>
+            <h3>4×1 Multiplexer</h3>
+            <p>Routes one of 4 input lines <code>a[3:0]</code> to output <code>y</code> using a 2-bit selector <code>sel[1:0]</code> inside a combinational <code>case</code> block.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Behavioral</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/4x1%20MUX" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">1 module · demux4</span>
+            </div>
+            <h3>1×4 Demultiplexer</h3>
+            <p>Demultiplexes 1-bit input <code>a</code> onto <code>y[sel]</code> across a 4-bit output bus, clearing unselected lines to zero.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Behavioral</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/demux%201x4" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">1 module · decoder</span>
+            </div>
+            <h3>2×4 Decoder (with Enable)</h3>
+            <p>Decodes 2-bit input <code>a[1:0]</code> into active-high one-hot output <code>i[3:0]</code> when enable <code>en</code> is asserted.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Behavioral</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/2x4%20Decoder" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">1 module · encoder</span>
+            </div>
+            <h3>4×2 Priority Encoder</h3>
+            <p>Uses <code>casez</code> priority matching over <code>d[3:0]</code> with enable <code>en</code> and a <code>valid</code> output indicator.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">casez Priority</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/4x2%20Encoder" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">4 pairs · 8-bit</span>
+            </div>
+            <h3>Parity Generator &amp; Checker</h3>
+            <p>Even and odd 8-bit parity generators (<code>^data</code> / <code>~^data</code>) paired with receiver-side error checkers across 4 subfolders.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Reduction XOR</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Parity%20Generator%20%26%20Checker" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="combinational">
+            <div class="vc-top">
+              <span class="vc-cat">Combinational</span>
+              <span class="mono-tag">4 pairs · Gates</span>
+            </div>
+            <h3>Basic &amp; Bus Logic Gates</h3>
+            <p>Vector and scalar gate implementations: 3-bit AND, 4-bit OR, 3-bit XOR, plus 4-bit NOT/NOR and 1-bit NAND/XNOR.</p>
+            <div class="vc-sublinks">
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/3_bit%20bus_and_gate" target="_blank" rel="noopener noreferrer">AND-3b</a>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/4_bit%20bus_or_gate" target="_blank" rel="noopener noreferrer">OR-4b</a>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/xorgate3bit%20bus" target="_blank" rel="noopener noreferrer">XOR-3b</a>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/NAND,NOR,NOT,XNOR%20gate" target="_blank" rel="noopener noreferrer">NAND/NOR/NOT/XNOR</a>
+            </div>
+          </article>
+
+          <!-- Arithmetic (4 cards covering 4 design+TB pairs) -->
+          <article class="verilog-card" data-vcat="arithmetic">
+            <div class="vc-top">
+              <span class="vc-cat is-teal">Arithmetic</span>
+              <span class="mono-tag">1 pair · ripple</span>
+            </div>
+            <h3>4-Bit Ripple Carry Adder</h3>
+            <p>Structural hierarchy instantiating four reusable <code>full_adder</code> submodules chained via internal carry wires <code>c[3:1]</code>.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Structural</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Ripple%20Carry%20Adder%20using%20full%20adder" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="arithmetic">
+            <div class="vc-top">
+              <span class="vc-cat is-teal">Arithmetic</span>
+              <span class="mono-tag">1 pair · cla</span>
+            </div>
+            <h3>4-Bit Carry Look-Ahead Adder</h3>
+            <p>Computes generate (<code>g = a &amp; b</code>) and propagate (<code>p = a ^ b</code>) signals with expanded carry equations for fast parallel addition.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Dataflow</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/CLA%20Logic" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="arithmetic">
+            <div class="vc-top">
+              <span class="vc-cat is-teal">Arithmetic</span>
+              <span class="mono-tag">1 pair · adder</span>
+            </div>
+            <h3>4-Bit BCD Adder</h3>
+            <p>Adds two BCD digits with carry-in and automatically applies the <code>+6</code> decimal adjustment whenever the raw sum exceeds <code>9</code>.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Dataflow</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/BCD%20adder" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="arithmetic">
+            <div class="vc-top">
+              <span class="vc-cat is-teal">Arithmetic</span>
+              <span class="mono-tag">1 pair · subs8</span>
+            </div>
+            <h3>8-Bit 2’s Complement Subtractor</h3>
+            <p>Computes <code>a + (~b) + 1'b1</code> to perform 8-bit binary subtraction, deriving the active-high <code>borrow</code> flag from inverted carry-out.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Dataflow</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Substraction%202s%20Complement%208bit" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <!-- Sequential & Counters (8 cards covering 22 design+TB pairs) -->
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">5 pairs · FF / Latch</span>
+            </div>
+            <h3>Flip-Flops &amp; SR Latch</h3>
+            <p><code>D_ff</code>, <code>JK_ff</code>, <code>SR_ff</code>, and <code>T_ff</code> with enable &amp; active-low async reset (<code>rst_n</code>), plus a NAND-based <code>SR_Latch</code>.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Edge-Triggered</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Flip%20Flop(s)" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">4 pairs · 4-bit</span>
+            </div>
+            <h3>Shift Registers (SISO · SIPO · PISO · PIPO)</h3>
+            <p>All four classic 4-bit shift register architectures implemented and verified separately with dedicated testbenches.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Serial / Parallel</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/SISO,PISO,SISO,PIPO%20Shift%20Register" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">1 pair · uni_shift_rg</span>
+            </div>
+            <h3>8-Bit Universal Shift Register</h3>
+            <p>Supports hold (<code>00</code>), shift left (<code>01</code>), shift right (<code>10</code>), and parallel load (<code>11</code>) with active-low async reset.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Multi-Mode</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Universal%20Shift%20Register%208bit" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">2 pairs · 8-bit</span>
+            </div>
+            <h3>8-Bit Barrel Shifters</h3>
+            <p>Combinational left (<code>barrel8L</code>) and right (<code>barrel8R</code>) variable shifters taking 8-bit data <code>d</code> and 3-bit shift count <code>sh[2:0]</code>.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Left &amp; Right</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Barrel%20Shifter%208%20bit" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">1 pair · lfsr8</span>
+            </div>
+            <h3>8-Bit LFSR</h3>
+            <p>Linear Feedback Shift Register generating pseudo-random sequences using feedback tap <code>q[7]^q[5]^q[4]^q[3]</code> with non-zero reset seed <code>8'b1</code>.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">PRNG / Feedback</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/8bit%20LFSR" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">6 pairs · 4-bit</span>
+            </div>
+            <h3>Up, Down, Up/Down &amp; Ripple Counters</h3>
+            <p>Synchronous and asynchronous (<code>d_ff</code> chained) 4-bit Up, Down, Up/Down, and Ripple counters with enable and async reset.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Sync &amp; Async</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Counter" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">1 pair · Parameterized</span>
+            </div>
+            <h3>MOD-N Bidirectional Counter</h3>
+            <p>Reusable <code>mod_n_cntr #(N=10, W=4)</code> supporting up/down mode <code>m</code> and terminal count <code>tc</code> (tested as MOD-22 in <code>test.v</code>).</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Parameterized</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Mod_N%20Counter" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="sequential">
+            <div class="vc-top">
+              <span class="vc-cat is-amber">Sequential</span>
+              <span class="mono-tag">2 pairs · 4-bit</span>
+            </div>
+            <h3>Ring &amp; Johnson Counters</h3>
+            <p>One-hot rotating <code>ring_cntr</code> (reset seed <code>4'b1</code>) and twisted-ring <code>jhonson_cntr</code> (<code>{q[2:0], ~q[3]}</code>).</p>
+            <div class="vc-sublinks">
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Counter/Ring%20counter" target="_blank" rel="noopener noreferrer">Ring Counter ↗</a>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Counter/Jhonson%20Counter" target="_blank" rel="noopener noreferrer">Johnson Counter ↗</a>
+            </div>
+          </article>
+
+          <!-- Code Conversion & Display (2 cards covering 3 design+TB pairs) -->
+          <article class="verilog-card" data-vcat="conversion">
+            <div class="vc-top">
+              <span class="vc-cat">Code &amp; Display</span>
+              <span class="mono-tag">2 pairs · b2g / g2b</span>
+            </div>
+            <h3>Binary ↔ Gray Code Converters</h3>
+            <p>4-bit Binary-to-Gray (<code>b2g</code>) and Gray-to-Binary (<code>g2b</code>) converters implemented with combinational XOR loops and separate testbenches.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">XOR Chain</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/Binary%20To%20Gray%20And%20Gary%20to%20Binary%20Converter" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+
+          <article class="verilog-card" data-vcat="conversion">
+            <div class="vc-top">
+              <span class="vc-cat">Code &amp; Display</span>
+              <span class="mono-tag">1 pair · sevenSeg</span>
+            </div>
+            <h3>BCD-to-7-Segment Decoder</h3>
+            <p>Maps 4-bit BCD digits <code>0–9</code> to 7-bit active-high display segments <code>seg[6:0]</code> with blanking default for invalid codes.</p>
+            <div class="vc-foot">
+              <span class="vc-tag">Display Logic</span>
+              <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage/tree/main/BCD%20to%20SEVEN%20Seg" class="vc-link" target="_blank" rel="noopener noreferrer">Open Folder ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Simulation Workflow Bar -->
+        <div class="workflow-bar">
+          <div class="workflow-copy">
+            <span class="mono-tag">SIMULATION WORKFLOW</span>
+            <p>Compile, simulate, and inspect VCD waveforms locally for any module folder using open-source EDA tools:</p>
+          </div>
+          <code class="workflow-cmd">iverilog -o sim.out design.v test.v &amp;&amp; vvp sim.out &amp;&amp; gtkwave wave.vcd</code>
+        </div>
+
+        <!-- Back to portfolio CTA -->
+        <div class="proj-back-cta">
+          <div>
+            <h3>Explore the Rest of My Portfolio</h3>
+            <p>Return home for my KUET ECE profile, focus areas, educational initiatives, or open the interactive Digital Logic Workbench.</p>
+          </div>
+          <div class="proj-cta-buttons">
+            <a href="workbench.html" class="btn btn-secondary">Open Logic Lab</a>
+            <a href="index.html" class="btn btn-primary">
+              Back to Portfolio
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">Md. Anas Ahmad Nirob<span class="brand-dot">.</span></span>
+        <span class="footer-sub">Projects &amp; Verilog HDL Library · Pure HTML, CSS &amp; Vanilla JavaScript</span>
+      </div>
+
+      <div class="footer-right">
+        <span class="mono-tag">© <span id="currentYear">2026</span></span>
+        <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="back-top" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="index.html" class="back-top">Portfolio</a>
+        <a href="#main" class="back-top" aria-label="Back to top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Repository Detail Modal -->
+  <div class="modal-backdrop" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-meta">
+        <span class="status-pill" id="modalStatus">Active Repo</span>
+        <span class="mono-tag" id="modalCategory">Repository</span>
+      </div>
+      <h2 id="modalTitle">Repository Title</h2>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-section">
+        <h3>Key Highlights</h3>
+        <ul id="modalTopics"></ul>
+      </div>
+      <div class="modal-section">
+        <h3 id="modalNextLabel">Repository &amp; Notes</h3>
+        <p id="modalNext"></p>
+        <div class="modal-actions" id="modalActions" hidden>
+          <a href="#" class="btn btn-primary" id="modalRepoLink" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects.js?v=1"></script>
+</body>
+</html>
