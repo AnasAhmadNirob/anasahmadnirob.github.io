@@ -10,11 +10,12 @@
 const PROFILE_CONFIG = {
   email: "anasahmadnirob21@gmail.com",
   formEndpoint: "https://formsubmit.co/ajax/anasahmadnirob21@gmail.com",
+  cvPath: "assets/documents/Anas_Ahmad_Nirob_CV.pdf", // Place your CV PDF here, then copy to social.scholar to enable direct download
   social: {
     github: "https://github.com/AnasAhmadNirob?tab=repositories",
     linkedin: "https://www.linkedin.com/in/anas-ahmad-nirob-436a74371/",
     facebook: "https://www.facebook.com/share/1R6xAiuyR5/",
-    scholar: ""    // e.g. "assets/Md-Anas-Ahmad-Nirob-CV.pdf"
+    scholar: ""    // Set to "assets/documents/Anas_Ahmad_Nirob_CV.pdf" once the CV file is added
   }
 };
 
@@ -107,7 +108,11 @@ function initProfileConfig() {
     } else {
       link.addEventListener("click", (e) => {
         e.preventDefault();
-        showToast(`Add your ${link.textContent.trim()} URL in PROFILE_CONFIG (script.js).`);
+        if (key === "scholar" && PROFILE_CONFIG.cvPath) {
+          showToast(`Upload ${PROFILE_CONFIG.cvPath} and set social.scholar in script.js to enable download.`);
+        } else {
+          showToast(`Add your ${link.textContent.trim()} URL in PROFILE_CONFIG (script.js).`);
+        }
       });
     }
   });

@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interactive Digital Logic Workbench by Md. Anas Ahmad Nirob — Simulate AND, OR, NOT, XOR, NAND, NOR, and XNOR gates with live signal propagation, truth tables, and timing waveforms." />
+  <meta name="description" content="Interactive Digital Logic Workbench by Md. Anas Ahmad Nirob — Simulate AND, OR, NOT, XOR, NAND, NOR, XNOR gates, Half/Full Adders, 4x1 MUX, 2x4 Decoder, SR/JK/D/T Flip-Flops, 4-bit Counter, and Shift Register." />
+  <link rel="canonical" href="https://anasahmadnirob.github.io/workbench.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Md. Anas Ahmad Nirob" />
+  <meta property="og:title" content="Digital Logic Workbench — Md. Anas Ahmad Nirob" />
+  <meta property="og:description" content="Interactive gate, adder, MUX, decoder, flip-flop, counter, and shift register simulator built in pure vanilla JavaScript." />
+  <meta property="og:url" content="https://anasahmadnirob.github.io/workbench.html" />
+  <meta name="twitter:card" content="summary" />
   <title>Digital Logic Workbench — Md. Anas Ahmad Nirob</title>
 
   <!-- Inline SVG Favicon -->
@@ -14,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
-  <link rel="stylesheet" href="workbench.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="workbench.css?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,6 +50,7 @@
           <li><a href="index.html#focus" class="nav-link">Focus Areas</a></li>
           <li><a href="workbench.html" class="nav-link is-active" aria-current="page">Logic Lab</a></li>
           <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="certificates.html" class="nav-link">Certificates</a></li>
           <li><a href="index.html#initiatives" class="nav-link">Initiatives</a></li>
           <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
         </ul>
@@ -88,8 +96,8 @@
 
           <div class="wb-spec-pills" aria-label="Workbench specifications">
             <span class="wb-pill"><strong>7</strong> Logic Gates</span>
+            <span class="wb-pill"><strong>10</strong> Extended Modules</span>
             <span class="wb-pill"><strong>Live</strong> Timing Trace</span>
-            <span class="wb-pill"><strong>0</strong> Dependencies</span>
           </div>
         </div>
       </div>
@@ -293,6 +301,36 @@
           </button>
         </div>
 
+        <!-- Extended Combinational & Sequential Simulators -->
+        <div class="ext-sim-panel" id="extended-labs" aria-label="Extended combinational and sequential logic simulators">
+          <div class="ext-sim-head">
+            <div>
+              <span class="mono-tag">EXTENDED LAB // COMBINATIONAL &amp; SEQUENTIAL</span>
+              <h2 class="waveform-title">Building-Block Simulators</h2>
+            </div>
+            <div class="wb-toolbar ext-tabs" role="tablist" aria-label="Select digital module simulator">
+              <button class="gate-btn is-active" type="button" role="tab" aria-selected="true" data-ext="half-adder">Half Adder</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="full-adder">Full Adder</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="mux">4×1 MUX</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="decoder">2×4 Decoder</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="sr-ff">SR FF</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="jk-ff">JK FF</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="d-ff">D FF</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="t-ff">T FF</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="counter">4-bit Counter</button>
+              <button class="gate-btn" type="button" role="tab" aria-selected="false" data-ext="shift-reg">Shift Register</button>
+            </div>
+          </div>
+
+          <div class="ext-sim-body" id="extSimBody"></div>
+
+          <div class="wb-expression">
+            <span class="mono-tag">LOGIC EQUATION</span>
+            <code id="extExpr">Sum = A ⊕ B · Carry = A · B</code>
+            <span class="expr-note" id="extNote">Toggle inputs to verify combinational outputs or pulse CLK for sequential elements.</span>
+          </div>
+        </div>
+
         <div class="wb-back-cta">
           <div>
             <h3>Explore the Rest of My Portfolio</h3>
@@ -319,6 +357,7 @@
 
       <div class="footer-right">
         <span class="mono-tag">© <span id="currentYear">2026</span></span>
+        <a href="certificates.html" class="back-top">Certificates</a>
         <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="back-top" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="index.html" class="back-top">Portfolio</a>
         <a href="#main" class="back-top" aria-label="Back to top">Top ↑</a>
@@ -326,6 +365,6 @@
     </div>
   </footer>
 
-  <script src="workbench.js"></script>
+  <script src="workbench.js?v=2"></script>
 </body>
 </html>

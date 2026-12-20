@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project documentation for the Optical Pulse Detector Using a Single Op-Amp (LM741) by Md. Anas Ahmad Nirob — overview, objectives, signal-chain block diagram, and status." />
+  <link rel="canonical" href="https://anasahmadnirob.github.io/projects/lm741-pulse-detector.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Md. Anas Ahmad Nirob" />
+  <meta property="og:title" content="Optical Pulse Detector Using a Single Op-Amp (LM741) — Project Documentation" />
+  <meta property="og:description" content="Overview, objectives, and signal-chain block diagram for the single-LM741 optical pulse detector hardware project." />
+  <meta property="og:url" content="https://anasahmadnirob.github.io/projects/lm741-pulse-detector.html" />
+  <title>LM741 Optical Pulse Detector — Md. Anas Ahmad Nirob</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e11'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='none' stroke='%23d89b56' stroke-width='3'/%3E%3Cpath d='M24 16V8M32 16V8M40 16V8M24 48v8M32 48v8M40 48v8M16 24H8M16 32H8M16 40H8M48 24h8M48 32h8M48 40h8' stroke='%234ec2b6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f1efe9'%3EAN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css?v=5" />
+  <link rel="stylesheet" href="../projects.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Back to Md. Anas Ahmad Nirob Portfolio">
+        <span class="brand-chip" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Anas Nirob<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#focus" class="nav-link">Focus Areas</a></li>
+          <li><a href="../workbench.html" class="nav-link">Logic Lab</a></li>
+          <li><a href="../projects.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+          <li><a href="../certificates.html" class="nav-link">Certificates</a></li>
+          <li><a href="../index.html#initiatives" class="nav-link">Initiatives</a></li>
+          <li><a href="../index.html#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light drafting paper theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="proj-page-hero">
+      <div class="container">
+        <div class="proj-breadcrumb">
+          <a href="../projects.html#hardware">← Back to Projects</a>
+          <span aria-hidden="true">/</span>
+          <span class="mono-tag">HARDWARE DOC</span>
+        </div>
+
+        <div class="proj-hero-row">
+          <div>
+            <span class="section-kicker">Featured Hardware Project</span>
+            <h1 class="proj-page-title">Optical Pulse <span class="hero-accent">Detector</span> (LM741)</h1>
+            <p class="section-subtitle">
+              A minimal analog front-end exploring optical pulse sensing and signal conditioning using a single LM741 operational amplifier.
+            </p>
+          </div>
+          <a href="../projects.html#hardware" class="btn btn-secondary">All Hardware Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container doc-grid">
+        <div>
+          <article class="doc-section">
+            <span class="mono-tag">01 // OVERVIEW</span>
+            <h2>Project Overview</h2>
+            <p>
+              This analog electronics project explores detecting periodic light-intensity variations (optical pulses) and conditioning the weak sensor signal into a readable amplified output using a single <strong>LM741</strong> operational amplifier IC.
+            </p>
+          </article>
+
+          <article class="doc-section">
+            <span class="mono-tag">02 // OBJECTIVES</span>
+            <h2>Core Design Objectives</h2>
+            <ul>
+              <li>Sense small changes in reflected or transmitted light using an optical sensor stage.</li>
+              <li>Condition and amplify low-amplitude AC pulse fluctuations while managing ambient DC bias.</li>
+              <li>Keep component count minimal using a single LM741 op-amp stage.</li>
+              <li>Observe pulse response on bench test equipment or circuit simulation.</li>
+            </ul>
+          </article>
+
+          <article class="doc-section">
+            <span class="mono-tag">03 // BLOCK DIAGRAM</span>
+            <h2>Signal Chain Diagram</h2>
+            <p>Conceptual analog signal chain (not a measured schematic or bench photograph):</p>
+            <div class="doc-diagram-box">
+              <svg viewBox="0 0 640 160" role="img" aria-label="LM741 optical pulse detector signal chain diagram">
+                <defs>
+                  <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1L10 5L0 9z" fill="var(--accent)" />
+                  </marker>
+                </defs>
+                <rect x="20" y="46" width="132" height="68" rx="10" fill="var(--surface)" stroke="var(--accent-teal)" stroke-width="2" />
+                <text x="86" y="76" text-anchor="middle" fill="var(--accent-teal)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">OPTICAL</text>
+                <text x="86" y="92" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">LED / Sensor Stage</text>
+
+                <line x1="152" y1="80" x2="198" y2="80" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr3)" />
+
+                <rect x="202" y="46" width="128" height="68" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
+                <text x="266" y="76" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">RC COUPLING</text>
+                <text x="266" y="92" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">Bias &amp; Filter</text>
+
+                <line x1="330" y1="80" x2="376" y2="80" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr3)" />
+
+                <polygon points="380,36 380,124 470,80" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+                <text x="406" y="77" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LM741</text>
+                <text x="404" y="93" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">Op-Amp</text>
+
+                <line x1="470" y1="80" x2="516" y2="80" stroke="var(--accent-teal)" stroke-width="2.2" marker-end="url(#arr3)" />
+
+                <rect x="520" y="46" width="100" height="68" rx="10" fill="var(--surface)" stroke="var(--danger)" stroke-width="2" />
+                <text x="570" y="76" text-anchor="middle" fill="var(--danger)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">OUTPUT</text>
+                <text x="570" y="92" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">Pulse Signal</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="doc-section">
+            <span class="mono-tag">04 // STATUS &amp; VERIFICATION</span>
+            <h2>Documentation Status</h2>
+            <p>
+              This page reserves space for the full component values, supply rail notes, schematic capture, oscilloscope trace, and measured pulse-detection behavior.
+            </p>
+            <div class="doc-pending-note">
+              <strong>Documentation status:</strong> Actual schematic values, Proteus/bench waveforms, photographs, and source files have not yet been uploaded. No fabricated measurements are shown here.
+            </div>
+          </article>
+        </div>
+
+        <aside class="doc-aside">
+          <div class="datasheet">
+            <div class="datasheet-head">
+              <span class="mono-tag">SPEC // OPD-741</span>
+              <span class="badge-live">Documented</span>
+            </div>
+            <dl class="datasheet-list">
+              <div class="ds-row">
+                <dt>Primary IC</dt>
+                <dd>Single LM741 Operational Amplifier</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Domain</dt>
+                <dd>Analog Electronics &amp; Signal Conditioning</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Key Stage</dt>
+                <dd>Optical Sensing → RC Filter → Amplification</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Verification Media</dt>
+                <dd>Pending upload (waveforms &amp; schematic)</dd>
+              </div>
+            </dl>
+            <div class="datasheet-footer">
+              <a href="../projects.html#hardware" class="btn btn-secondary btn-full">← Back to Hardware Projects</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">Md. Anas Ahmad Nirob<span class="brand-dot">.</span></span>
+        <span class="footer-sub">Project Documentation · Pure HTML, CSS &amp; Vanilla JavaScript</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono-tag">© <span id="currentYear">2026</span></span>
+        <a href="../projects.html" class="back-top">Projects</a>
+        <a href="#main" class="back-top" aria-label="Back to top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../projects.js?v=2"></script>
+</body>
+</html>

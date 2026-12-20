@@ -121,6 +121,120 @@
   gap: 0.7rem;
 }
 
+/* Hardware Project Tech Tags */
+.proj-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-bottom: 1.05rem;
+}
+
+.proj-tech-row span {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+.pv-adc {
+  background: radial-gradient(circle at 22% 72%, var(--accent-teal-soft), transparent 62%), var(--bg-alt);
+}
+
+.pv-adc .pv-symbol {
+  color: var(--accent-teal);
+}
+
+.pv-access {
+  background: radial-gradient(circle at 78% 28%, var(--accent-soft), transparent 62%), var(--bg-alt);
+}
+
+.pv-pulse {
+  background: radial-gradient(circle at 50% 25%, rgba(226, 109, 109, 0.14), transparent 64%), var(--bg-alt);
+}
+
+.pv-pulse .pv-symbol {
+  color: var(--danger);
+}
+
+/* Project Documentation Pages (projects/*.html) */
+.doc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.doc-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+  margin-bottom: 1.25rem;
+}
+
+.doc-section h2 {
+  margin: 0.35rem 0 0.8rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.doc-section p,
+.doc-section li {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.doc-section ul,
+.doc-section ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.doc-diagram-box {
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+.doc-diagram-box svg {
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+.doc-pending-note {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--accent-border);
+  background: var(--accent-soft);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.doc-aside .datasheet {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+}
+
+@media (max-width: 960px) {
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-aside .datasheet {
+    position: static;
+  }
+}
+
 @media (max-width: 780px) {
   .proj-hero-row {
     align-items: flex-start;

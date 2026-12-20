@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="All GitHub projects by Md. Anas Ahmad Nirob — featuring 42 Verilog HDL design &amp; testbench pairs (84 .v files), C programming projects (Snake_Water_Gun, BankingSystem), and this interactive ECE portfolio." />
+  <meta name="description" content="All engineering projects by Md. Anas Ahmad Nirob — featured hardware projects (6-bit Counter-Type ADC, 4-bit Access Control System, LM741 Optical Pulse Detector), 42 Verilog HDL design &amp; testbench pairs, and C programming repositories." />
+  <link rel="canonical" href="https://anasahmadnirob.github.io/projects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Md. Anas Ahmad Nirob" />
+  <meta property="og:title" content="Projects &amp; Verilog HDL Library — Md. Anas Ahmad Nirob" />
+  <meta property="og:description" content="Featured hardware projects, 42 Verilog HDL design &amp; testbench pairs, and C programming projects by Md. Anas Ahmad Nirob (KUET ECE)." />
+  <meta property="og:url" content="https://anasahmadnirob.github.io/projects.html" />
+  <meta name="twitter:card" content="summary" />
   <title>Projects &amp; Verilog HDL Library — Md. Anas Ahmad Nirob</title>
 
   <!-- Inline SVG Favicon -->
@@ -14,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
-  <link rel="stylesheet" href="projects.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="projects.css?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,6 +50,7 @@
           <li><a href="index.html#focus" class="nav-link">Focus Areas</a></li>
           <li><a href="workbench.html" class="nav-link">Logic Lab</a></li>
           <li><a href="projects.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+          <li><a href="certificates.html" class="nav-link">Certificates</a></li>
           <li><a href="index.html#initiatives" class="nav-link">Initiatives</a></li>
           <li><a href="index.html#contact" class="nav-link nav-cta">Contact</a></li>
         </ul>
@@ -98,131 +106,131 @@
         </div>
 
         <div class="proj-jump-pills" aria-label="Project sections">
-          <a href="#repos" class="jump-pill"><strong>05</strong> Public Repositories</a>
+          <a href="#hardware" class="jump-pill"><strong>04</strong> Featured Hardware Projects</a>
           <a href="#verilog" class="jump-pill"><strong>42</strong> Verilog Design+TB Pairs</a>
           <a href="#verilog" class="jump-pill"><strong>34</strong> GTKWave VCD Traces</a>
-          <a href="#repos" class="jump-pill"><strong>C · Verilog · Web</strong> Stack</a>
+          <a href="#programming" class="jump-pill"><strong>C · Web</strong> Programming Projects</a>
         </div>
       </div>
     </section>
 
-    <!-- Featured Repositories -->
-    <section class="section" id="repos">
+    <!-- Featured Hardware Projects -->
+    <section class="section" id="hardware">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <span class="section-kicker">01 / Repositories</span>
-            <h2 class="section-title">Featured GitHub Repositories</h2>
+            <span class="section-kicker">01 / Featured Hardware Projects</span>
+            <h2 class="section-title">Hardware &amp; Digital Circuit Builds</h2>
             <p class="section-subtitle">
-              All public codebases on <a class="inline-ext" href="https://github.com/AnasAhmadNirob?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/AnasAhmadNirob</a> — click any card to inspect architecture notes and source details.
+              Documented analog, mixed-signal, and digital logic projects with block diagrams, design objectives, and honest verification status.
             </p>
           </div>
-          <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            All 5 Repositories ↗
-          </a>
+          <a href="#verilog" class="btn btn-secondary">Browse Verilog Library ↓</a>
         </div>
 
         <div class="projects-grid repo-grid">
           <article class="project-card">
+            <div class="project-visual pv-adc" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">MIXED-SIGNAL · 6-BIT</span>
+              <div class="pv-symbol">ADC-6B</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill is-teal">Documented</span>
+                <span class="mono-tag">Hardware Project</span>
+              </div>
+              <h3>6-bit Counter-Type ADC</h3>
+              <p>Digital-ramp analog-to-digital converter pairing a comparator, clock-gating AND gate, 6-bit binary counter, and 6-bit DAC feedback loop for 64 discrete output levels.</p>
+              <div class="proj-tech-row">
+                <span>Comparator</span>
+                <span>6-bit Counter</span>
+                <span>DAC</span>
+                <span>Mixed-Signal</span>
+              </div>
+              <div class="project-actions">
+                <a href="projects/6bit-counter-adc.html" class="text-link">Project Details <span aria-hidden="true">→</span></a>
+                <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-access" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">DIGITAL LOGIC · 4-BIT</span>
+              <div class="pv-symbol">KEY[3:0]</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Documented</span>
+                <span class="mono-tag">Hardware Project</span>
+              </div>
+              <h3>4-bit Access Control System</h3>
+              <p>Equality-based digital access verification circuit comparing a 4-bit user code against a preset reference key to drive distinct Grant / Deny indicator outputs.</p>
+              <div class="proj-tech-row">
+                <span>XNOR / AND</span>
+                <span>Digital Logic ICs</span>
+                <span>Breadboard</span>
+              </div>
+              <div class="project-actions">
+                <a href="projects/4bit-access-control.html" class="text-link">Project Details <span aria-hidden="true">→</span></a>
+                <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-pulse" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">ANALOG · LM741</span>
+              <div class="pv-symbol">OP-AMP</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Documented</span>
+                <span class="mono-tag">Hardware Project</span>
+              </div>
+              <h3>Optical Pulse Detector Using a Single Op-Amp (LM741)</h3>
+              <p>Minimal analog front-end detecting optical pulse variations through sensor bias, RC coupling, and amplification using a single LM741 operational amplifier.</p>
+              <div class="proj-tech-row">
+                <span>LM741</span>
+                <span>Optical Sensor</span>
+                <span>RC Filter</span>
+                <span>Analog</span>
+              </div>
+              <div class="project-actions">
+                <a href="projects/lm741-pulse-detector.html" class="text-link">Project Details <span aria-hidden="true">→</span></a>
+                <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
             <div class="project-visual pv-vlsi" aria-hidden="true">
               <div class="pv-grid"></div>
-              <span class="pv-badge">VERILOG · MIT</span>
-              <div class="pv-symbol">RTL / HDL</div>
+              <span class="pv-badge">VERILOG · 7400-SERIES</span>
+              <div class="pv-symbol">GATES / IC</div>
             </div>
             <div class="project-body">
               <div class="project-meta">
-                <span class="status-pill is-teal">Active Repo</span>
-                <span class="mono-tag">84 .v files</span>
+                <span class="status-pill is-teal">Active Collection</span>
+                <span class="mono-tag">Hardware &amp; Lab</span>
               </div>
-              <h3>Verilog-HDL-Initial-Stage</h3>
-              <p>Collection of 42 Verilog HDL design and testbench pairs covering gates, MUX/DEMUX, ALU, CLA, RCA, BCD adder, flip-flops, shift registers, counters, LFSR, and code converters.</p>
+              <h3>Digital Logic Circuit Projects</h3>
+              <p>Interactive gate/combinational/sequential simulators in the Logic Lab paired with 42 verified Verilog HDL design &amp; testbench modules covering core digital circuits.</p>
+              <div class="proj-tech-row">
+                <span>Digital Logic</span>
+                <span>Verilog HDL</span>
+                <span>Icarus Verilog</span>
+                <span>GTKWave</span>
+              </div>
               <div class="project-actions">
-                <button class="text-link" type="button" data-project="verilog-repo">
-                  Inspect Details <span aria-hidden="true">→</span>
-                </button>
-                <div class="card-links-right">
-                  <a href="#verilog" class="repo-ext-link">Browse Modules ↓</a>
-                  <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
+                <a href="#verilog" class="text-link">Browse 42 Modules <span aria-hidden="true">→</span></a>
+                <a href="workbench.html" class="repo-ext-link">Open Logic Lab →</a>
               </div>
             </div>
           </article>
-
-          <article class="project-card">
-            <div class="project-visual pv-logic" aria-hidden="true">
-              <div class="pv-grid"></div>
-              <span class="pv-badge">HTML · CSS · JS</span>
-              <div class="pv-symbol">LAB / UI</div>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="status-pill">Live Site</span>
-                <span class="mono-tag">MIT License</span>
-              </div>
-              <h3>anasahmadnirob.github.io</h3>
-              <p>This responsive ECE portfolio and standalone Digital Logic Workbench featuring 7 interactive gates, clickable truth tables, live timing waveforms, and dual themes.</p>
-              <div class="project-actions">
-                <button class="text-link" type="button" data-project="portfolio-repo">
-                  Inspect Details <span aria-hidden="true">→</span>
-                </button>
-                <div class="card-links-right">
-                  <a href="workbench.html" class="repo-ext-link">Logic Lab →</a>
-                  <a href="https://github.com/AnasAhmadNirob/anasahmadnirob.github.io" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-visual pv-edu" aria-hidden="true">
-              <div class="pv-grid"></div>
-              <span class="pv-badge">C · CSE-1210</span>
-              <div class="pv-symbol">main.c</div>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="status-pill">Course Project</span>
-                <span class="mono-tag">C Language</span>
-              </div>
-              <h3>Snake_Water_Gun</h3>
-              <p>Menu-driven 5-round console game in C using structs, pointers (call by reference), random computer moves, ASCII banner art, and file I/O for rules and score history.</p>
-              <div class="project-actions">
-                <button class="text-link" type="button" data-project="snake-repo">
-                  Inspect Details <span aria-hidden="true">→</span>
-                </button>
-                <a href="https://github.com/AnasAhmadNirob/Snake_Water_Gun" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-visual pv-bank" aria-hidden="true">
-              <div class="pv-grid"></div>
-              <span class="pv-badge">C · CONSOLE</span>
-              <div class="pv-symbol">ATM / IO</div>
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="status-pill">Console App</span>
-                <span class="mono-tag">C Language</span>
-              </div>
-              <h3>BankingSystem</h3>
-              <p>Password-protected console ATM program in C implementing balance checks, deposits, withdrawals with insufficient-balance validation, password changes, and menu control flow.</p>
-              <div class="project-actions">
-                <button class="text-link" type="button" data-project="banking-repo">
-                  Inspect Details <span aria-hidden="true">→</span>
-                </button>
-                <a href="https://github.com/AnasAhmadNirob/BankingSystem" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="slot-note">
-          <span class="mono-tag">PROFILE README</span>
-          <p>
-            Visit my GitHub profile repository (<a class="inline-ext" href="https://github.com/AnasAhmadNirob/AnasAhmadNirob" target="_blank" rel="noopener noreferrer"><code>AnasAhmadNirob/AnasAhmadNirob</code> ↗</a>) for my complete roadmap covering SystemVerilog, FPGA prototyping, STA, and ASIC/VLSI design.
-          </p>
         </div>
       </div>
     </section>
@@ -572,15 +580,155 @@
           </div>
           <code class="workflow-cmd">iverilog -o sim.out design.v test.v &amp;&amp; vvp sim.out &amp;&amp; gtkwave wave.vcd</code>
         </div>
+      </div>
+    </section>
+
+    <!-- Programming & Web Projects -->
+    <section class="section" id="programming">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">03 / Programming Projects</span>
+            <h2 class="section-title">C Programming &amp; Web Repositories</h2>
+            <p class="section-subtitle">
+              Software coursework and static web engineering repositories hosted on GitHub — click any card to inspect details or open source code.
+            </p>
+          </div>
+          <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            All 5 Repositories ↗
+          </a>
+        </div>
+
+        <div class="projects-grid repo-grid">
+          <article class="project-card">
+            <div class="project-visual pv-edu" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">C · CSE-1210</span>
+              <div class="pv-symbol">snake.c</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Course Project</span>
+                <span class="mono-tag">MIT License</span>
+              </div>
+              <h3>Snake_Water_Gun</h3>
+              <p>Menu-driven 5-round console game in C using structs, pointers (call by reference), random computer moves, ASCII banner art, and file I/O for rules and score history.</p>
+              <div class="proj-tech-row">
+                <span>C</span>
+                <span>Structs &amp; Pointers</span>
+                <span>File I/O</span>
+              </div>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="snake-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <a href="https://github.com/AnasAhmadNirob/Snake_Water_Gun" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-bank" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">C · CONSOLE</span>
+              <div class="pv-symbol">ATM / IO</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Console App</span>
+                <span class="mono-tag">C Language</span>
+              </div>
+              <h3>BankingSystem</h3>
+              <p>Password-protected console ATM program in C implementing balance checks, deposits, withdrawals with insufficient-balance validation, password changes, and menu control flow.</p>
+              <div class="proj-tech-row">
+                <span>C</span>
+                <span>Conditionals</span>
+                <span>Menu Flow</span>
+              </div>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="banking-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <a href="https://github.com/AnasAhmadNirob/BankingSystem" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-logic" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">HTML · CSS · JS</span>
+              <div class="pv-symbol">LAB / UI</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill is-teal">Live Site</span>
+                <span class="mono-tag">MIT License</span>
+              </div>
+              <h3>anasahmadnirob.github.io</h3>
+              <p>This responsive ECE portfolio, Certifications gallery, project docs, and standalone Digital Logic Workbench — zero dependencies, hosted on GitHub Pages.</p>
+              <div class="proj-tech-row">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Vanilla JS</span>
+                <span>GitHub Pages</span>
+              </div>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="portfolio-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <div class="card-links-right">
+                  <a href="workbench.html" class="repo-ext-link">Logic Lab →</a>
+                  <a href="https://github.com/AnasAhmadNirob/anasahmadnirob.github.io" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual pv-vlsi" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">VERILOG · MIT</span>
+              <div class="pv-symbol">RTL / HDL</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill is-teal">Active Repo</span>
+                <span class="mono-tag">84 .v files</span>
+              </div>
+              <h3>Verilog-HDL-Initial-Stage</h3>
+              <p>Full source repository containing all 42 Verilog HDL design and testbench pairs indexed above, tested using Icarus Verilog and GTKWave VCD waveforms.</p>
+              <div class="proj-tech-row">
+                <span>Verilog HDL</span>
+                <span>Icarus Verilog</span>
+                <span>GTKWave</span>
+              </div>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-project="verilog-repo">
+                  Inspect Details <span aria-hidden="true">→</span>
+                </button>
+                <a href="https://github.com/AnasAhmadNirob/Verilog-HDL-Initial-Stage" class="repo-ext-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="slot-note">
+          <span class="mono-tag">PROFILE README</span>
+          <p>
+            Visit my GitHub profile repository (<a class="inline-ext" href="https://github.com/AnasAhmadNirob/AnasAhmadNirob" target="_blank" rel="noopener noreferrer"><code>AnasAhmadNirob/AnasAhmadNirob</code> ↗</a>) for my complete roadmap covering SystemVerilog, FPGA prototyping, STA, and ASIC/VLSI design.
+          </p>
+        </div>
 
         <!-- Back to portfolio CTA -->
         <div class="proj-back-cta">
           <div>
             <h3>Explore the Rest of My Portfolio</h3>
-            <p>Return home for my KUET ECE profile, focus areas, educational initiatives, or open the interactive Digital Logic Workbench.</p>
+            <p>Return home for my KUET ECE profile, focus areas, certifications, educational initiatives, or open the interactive Digital Logic Workbench.</p>
           </div>
           <div class="proj-cta-buttons">
-            <a href="workbench.html" class="btn btn-secondary">Open Logic Lab</a>
+            <a href="certificates.html" class="btn btn-secondary">Certificates</a>
+            <a href="workbench.html" class="btn btn-secondary">Logic Lab</a>
             <a href="index.html" class="btn btn-primary">
               Back to Portfolio
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -603,6 +751,7 @@
 
       <div class="footer-right">
         <span class="mono-tag">© <span id="currentYear">2026</span></span>
+        <a href="certificates.html" class="back-top">Certificates</a>
         <a href="https://github.com/AnasAhmadNirob?tab=repositories" class="back-top" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="index.html" class="back-top">Portfolio</a>
         <a href="#main" class="back-top" aria-label="Back to top">Top ↑</a>
@@ -638,6 +787,6 @@
     </div>
   </div>
 
-  <script src="projects.js?v=1"></script>
+  <script src="projects.js?v=2"></script>
 </body>
 </html>

@@ -103,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initScrollProgress();
   initWorkbench();
+  initExtendedLabs();
 
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -534,4 +535,276 @@ function initWorkbench() {
 
   // Seed initial sample
   render(true);
+}
+
+/* ---------- Extended Combinational & Sequential Simulators ---------- */
+function initExtendedLabs() {
+  const tabs = document.querySelectorAll("[data-ext]");
+  const body = document.getElementById("extSimBody");
+  const exprEl = document.getElementById("extExpr");
+  const noteEl = document.getElementById("extNote");
+  if (!tabs.length || !body) return;
+
+  let active = "half-adder";
+  const st = {
+    a: 0, b: 0, cin: 0,
+    d: [0, 1, 0, 1],
+    s1: 0, s0: 0,
+    en: 1,
+    s: 0, r: 0, j: 1, k: 0, din: 1, t: 1,
+    q: 0, invalid: false,
+    count: 0, up: 1, cen: 1,
+    srIn: 1, srBits: [0, 0, 0, 0]
+  };
+
+  const pinBtn = (label, val, key, idx = -1) =>
+    `<button type="button" class="ext-pin${val ? " is-high" : ""}" data-pin="${key}" data-idx="${idx}" aria-pressed="${Boolean(val)}">
+      <span class="pin-label">${label}</span>
+      <strong>${val}</strong>
+    </button>`;
+
+  const ledBox = (label, val, isInvalid = false) =>
+    `<div class="ext-led${isInvalid ? " is-invalid" : val ? " is-high" : ""}">
+      <span class="pin-label">${label}</span>
+      <strong>${isInvalid ? "X" : val}</strong>
+    </div>`;
+
+  const renderExt = () => {
+    let html = "";
+    let expr = "";
+    let note = "";
+
+    if (active === "half-adder") {
+      const sum = st.a ^ st.b;
+      const carry = st.a & st.b;
+      expr = "Sum = A ⊕ B  ·  Carry = A · B";
+      note = "Adds two single-bit binary inputs A and B without carry-in.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Inputs</span>
+          <div class="ext-btn-row">${pinBtn("A", st.a, "a")}${pinBtn("B", st.b, "b")}</div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">Outputs</span>
+          <div class="ext-out-row">${ledBox("SUM", sum)}${ledBox("CARRY", carry)}</div>
+        </div>`;
+    } else if (active === "full-adder") {
+      const sum = st.a ^ st.b ^ st.cin;
+      const cout = (st.a & st.b) | ((st.a ^ st.b) & st.cin);
+      expr = "Sum = A ⊕ B ⊕ Cin  ·  Cout = (A·B) + ((A⊕B)·Cin)";
+      note = "Adds three bits (A, B, and carry-in Cin) — building block of Ripple Carry Adders.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Inputs</span>
+          <div class="ext-btn-row">${pinBtn("A", st.a, "a")}${pinBtn("B", st.b, "b")}${pinBtn("Cin", st.cin, "cin")}</div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">Outputs</span>
+          <div class="ext-out-row">${ledBox("SUM", sum)}${ledBox("Cout", cout)}</div>
+        </div>`;
+    } else if (active === "mux") {
+      const sel = (st.s1 << 1) | st.s0;
+      const y = st.d[sel];
+      expr = `Y = D[S1 S0]  →  D${sel} selected`;
+      note = "Routes the selected data line (D0–D3) to output Y based on S1 and S0.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Data Inputs &amp; Select Lines</span>
+          <div class="ext-btn-row">
+            ${pinBtn("D0", st.d[0], "d", 0)}${pinBtn("D1", st.d[1], "d", 1)}${pinBtn("D2", st.d[2], "d", 2)}${pinBtn("D3", st.d[3], "d", 3)}
+          </div>
+          <div class="ext-btn-row">${pinBtn("S1", st.s1, "s1")}${pinBtn("S0", st.s0, "s0")}</div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">Output</span>
+          <div class="ext-out-row">${ledBox("Y", y)}</div>
+          <div class="ext-readout-box">Select = <strong>${st.s1}${st.s0}₂</strong> (D${sel})</div>
+        </div>`;
+    } else if (active === "decoder") {
+      const idx = (st.a << 1) | st.b;
+      const outs = [0, 1, 2, 3].map((i) => (st.en && i === idx ? 1 : 0));
+      expr = "Y_i = EN · m_i(A1, A0)";
+      note = "One-hot active-high decoder — all outputs stay LOW when EN = 0.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Enable &amp; Address</span>
+          <div class="ext-btn-row">${pinBtn("EN", st.en, "en")}${pinBtn("A1", st.a, "a")}${pinBtn("A0", st.b, "b")}</div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">Decoded Outputs</span>
+          <div class="ext-out-row">${outs.map((v, i) => ledBox(`Y${i}`, v)).join("")}</div>
+        </div>`;
+    } else if (active === "sr-ff") {
+      expr = "Q(next) = S + R'·Q  (S=R=1 invalid)";
+      note = "Press Pulse CLK to latch inputs on the rising clock edge.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Inputs &amp; Clock</span>
+          <div class="ext-btn-row">${pinBtn("S", st.s, "s")}${pinBtn("R", st.r, "r")}</div>
+          <div class="ext-btn-row">
+            <button type="button" class="btn-ctrl" data-action="clk">Pulse CLK ↑</button>
+            <button type="button" class="btn-ctrl btn-ctrl-ghost" data-action="rst">Reset Q=0</button>
+          </div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">State</span>
+          <div class="ext-out-row">${ledBox("Q", st.q, st.invalid)}${ledBox("Q'", st.q ? 0 : 1, st.invalid)}</div>
+        </div>`;
+    } else if (active === "jk-ff") {
+      expr = "Q(next) = J·Q' + K'·Q  (J=K=1 toggles)";
+      note = "Press Pulse CLK to update Q (00 hold, 01 reset, 10 set, 11 toggle).";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Inputs &amp; Clock</span>
+          <div class="ext-btn-row">${pinBtn("J", st.j, "j")}${pinBtn("K", st.k, "k")}</div>
+          <div class="ext-btn-row">
+            <button type="button" class="btn-ctrl" data-action="clk">Pulse CLK ↑</button>
+            <button type="button" class="btn-ctrl btn-ctrl-ghost" data-action="rst">Reset Q=0</button>
+          </div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">State</span>
+          <div class="ext-out-row">${ledBox("Q", st.q)}${ledBox("Q'", st.q ? 0 : 1)}</div>
+        </div>`;
+    } else if (active === "d-ff") {
+      expr = "Q(next) = D";
+      note = "Edge-triggered D flip-flop captures D on every rising CLK pulse.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Input &amp; Clock</span>
+          <div class="ext-btn-row">${pinBtn("D", st.din, "din")}</div>
+          <div class="ext-btn-row">
+            <button type="button" class="btn-ctrl" data-action="clk">Pulse CLK ↑</button>
+            <button type="button" class="btn-ctrl btn-ctrl-ghost" data-action="rst">Reset Q=0</button>
+          </div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">State</span>
+          <div class="ext-out-row">${ledBox("Q", st.q)}${ledBox("Q'", st.q ? 0 : 1)}</div>
+        </div>`;
+    } else if (active === "t-ff") {
+      expr = "Q(next) = T ⊕ Q";
+      note = "Toggles Q on each rising CLK edge when T = 1; holds when T = 0.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Input &amp; Clock</span>
+          <div class="ext-btn-row">${pinBtn("T", st.t, "t")}</div>
+          <div class="ext-btn-row">
+            <button type="button" class="btn-ctrl" data-action="clk">Pulse CLK ↑</button>
+            <button type="button" class="btn-ctrl btn-ctrl-ghost" data-action="rst">Reset Q=0</button>
+          </div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">State</span>
+          <div class="ext-out-row">${ledBox("Q", st.q)}${ledBox("Q'", st.q ? 0 : 1)}</div>
+        </div>`;
+    } else if (active === "counter") {
+      const bin = st.count.toString(2).padStart(4, "0");
+      expr = st.up ? "Q(next) = (Q + 1) mod 16" : "Q(next) = (Q − 1) mod 16";
+      note = "Synchronous 4-bit bidirectional counter with Enable and async Reset.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Controls</span>
+          <div class="ext-btn-row">${pinBtn("EN", st.cen, "cen")}${pinBtn(st.up ? "UP" : "DOWN", st.up, "up")}</div>
+          <div class="ext-btn-row">
+            <button type="button" class="btn-ctrl" data-action="clk">Pulse CLK ↑</button>
+            <button type="button" class="btn-ctrl btn-ctrl-ghost" data-action="rst">Reset 0000</button>
+          </div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">4-Bit Output</span>
+          <div class="ext-out-row">
+            ${bin.split("").map((b, i) => ledBox(`Q${3 - i}`, Number(b))).join("")}
+          </div>
+          <div class="ext-readout-box">Decimal: <strong>${st.count}</strong> · Hex: <strong>0x${st.count.toString(16).toUpperCase()}</strong></div>
+        </div>`;
+    } else if (active === "shift-reg") {
+      expr = "Q[3:0] <= {Q[2:0], SI}  (left shift)";
+      note = "4-bit SISO/SIPO serial-in shift register — set SI and press Shift CLK ↑.";
+      html = `
+        <div class="ext-group">
+          <span class="ext-group-title">Serial Input &amp; Clock</span>
+          <div class="ext-btn-row">${pinBtn("SI", st.srIn, "srIn")}</div>
+          <div class="ext-btn-row">
+            <button type="button" class="btn-ctrl" data-action="clk">Shift CLK ↑</button>
+            <button type="button" class="btn-ctrl btn-ctrl-ghost" data-action="rst">Clear 0000</button>
+          </div>
+        </div>
+        <div class="ext-group">
+          <span class="ext-group-title">Register Stages</span>
+          <div class="ext-out-row">
+            ${st.srBits.map((v, i) => ledBox(`Q${3 - i}`, v)).join("")}
+          </div>
+          <div class="ext-readout-box">Binary: <strong>${st.srBits.join("")}₂</strong></div>
+        </div>`;
+    }
+
+    body.innerHTML = html;
+    if (exprEl) exprEl.textContent = expr;
+    if (noteEl) noteEl.textContent = note;
+
+    body.querySelectorAll("[data-pin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.pin;
+        const idx = Number(btn.dataset.idx);
+        if (key === "d" && idx >= 0) {
+          st.d[idx] = st.d[idx] ? 0 : 1;
+        } else {
+          st[key] = st[key] ? 0 : 1;
+        }
+        renderExt();
+      });
+    });
+
+    body.querySelectorAll("[data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.action;
+        if (act === "rst") {
+          st.q = 0;
+          st.invalid = false;
+          if (active === "counter") st.count = 0;
+          if (active === "shift-reg") st.srBits = [0, 0, 0, 0];
+        } else if (act === "clk") {
+          if (active === "sr-ff") {
+            if (st.s && st.r) { st.invalid = true; }
+            else {
+              st.invalid = false;
+              if (st.s && !st.r) st.q = 1;
+              else if (!st.s && st.r) st.q = 0;
+            }
+          } else if (active === "jk-ff") {
+            st.invalid = false;
+            if (st.j && st.k) st.q = st.q ? 0 : 1;
+            else if (st.j && !st.k) st.q = 1;
+            else if (!st.j && st.k) st.q = 0;
+          } else if (active === "d-ff") {
+            st.invalid = false;
+            st.q = st.din;
+          } else if (active === "t-ff") {
+            st.invalid = false;
+            if (st.t) st.q = st.q ? 0 : 1;
+          } else if (active === "counter" && st.cen) {
+            st.count = st.up ? (st.count + 1) % 16 : (st.count + 15) % 16;
+          } else if (active === "shift-reg") {
+            st.srBits = [st.srBits[1], st.srBits[2], st.srBits[3], st.srIn];
+          }
+        }
+        renderExt();
+      });
+    });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      active = tab.dataset.ext;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+      renderExt();
+    });
+  });
+
+  renderExt();
 }

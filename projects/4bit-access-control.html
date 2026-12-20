@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project documentation for the 4-bit Access Control System by Md. Anas Ahmad Nirob — overview, objectives, block diagram, implementation logic, and status." />
+  <link rel="canonical" href="https://anasahmadnirob.github.io/projects/4bit-access-control.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Md. Anas Ahmad Nirob" />
+  <meta property="og:title" content="4-bit Access Control System — Project Documentation" />
+  <meta property="og:description" content="Overview, objectives, functional block diagram, and implementation outline for the 4-bit Access Control System digital logic project." />
+  <meta property="og:url" content="https://anasahmadnirob.github.io/projects/4bit-access-control.html" />
+  <title>4-bit Access Control System — Md. Anas Ahmad Nirob</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e11'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='none' stroke='%23d89b56' stroke-width='3'/%3E%3Cpath d='M24 16V8M32 16V8M40 16V8M24 48v8M32 48v8M40 48v8M16 24H8M16 32H8M16 40H8M48 24h8M48 32h8M48 40h8' stroke='%234ec2b6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f1efe9'%3EAN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css?v=5" />
+  <link rel="stylesheet" href="../projects.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Back to Md. Anas Ahmad Nirob Portfolio">
+        <span class="brand-chip" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Anas Nirob<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#focus" class="nav-link">Focus Areas</a></li>
+          <li><a href="../workbench.html" class="nav-link">Logic Lab</a></li>
+          <li><a href="../projects.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+          <li><a href="../certificates.html" class="nav-link">Certificates</a></li>
+          <li><a href="../index.html#initiatives" class="nav-link">Initiatives</a></li>
+          <li><a href="../index.html#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light drafting paper theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="proj-page-hero">
+      <div class="container">
+        <div class="proj-breadcrumb">
+          <a href="../projects.html#hardware">← Back to Projects</a>
+          <span aria-hidden="true">/</span>
+          <span class="mono-tag">HARDWARE DOC</span>
+        </div>
+
+        <div class="proj-hero-row">
+          <div>
+            <span class="section-kicker">Featured Hardware Project</span>
+            <h1 class="proj-page-title">4-bit <span class="hero-accent">Access Control</span> System</h1>
+            <p class="section-subtitle">
+              A digital-logic access verification circuit that compares a 4-bit user-entered code against a stored 4-bit reference key, driving distinct grant/deny indicator outputs via enable and reset control.
+            </p>
+          </div>
+          <a href="../projects.html#hardware" class="btn btn-secondary">All Hardware Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container doc-grid">
+        <div>
+          <article class="doc-section">
+            <span class="mono-tag">01 // OVERVIEW</span>
+            <h2>Project Overview</h2>
+            <p>
+              The 4-bit Access Control System applies combinational magnitude/equality comparison (XNOR bitwise matching combined through AND gating) to authenticate a 4-bit binary key input against a preset reference pattern before asserting an access-granted signal.
+            </p>
+          </article>
+
+          <article class="doc-section">
+            <span class="mono-tag">02 // OBJECTIVES</span>
+            <h2>Core Design Objectives</h2>
+            <ul>
+              <li>Accept a 4-bit binary code input (<code>16</code> possible combinations: <code>0000</code>–<code>1111</code>).</li>
+              <li>Compare each input bit against the stored reference key using equality logic.</li>
+              <li>Drive unambiguous Access Granted vs. Access Denied status indicators.</li>
+              <li>Support clean prototyping using standard digital logic ICs or simulation verification.</li>
+            </ul>
+          </article>
+
+          <article class="doc-section">
+            <span class="mono-tag">03 // BLOCK DIAGRAM</span>
+            <h2>Functional Architecture</h2>
+            <p>Conceptual block-level flow diagram (not a measured schematic or breadboard photo):</p>
+            <div class="doc-diagram-box">
+              <svg viewBox="0 0 640 190" role="img" aria-label="4-bit Access Control System functional block diagram">
+                <defs>
+                  <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 1L10 5L0 9z" fill="var(--accent)" />
+                  </marker>
+                </defs>
+                <!-- Inputs -->
+                <rect x="20" y="30" width="130" height="52" rx="8" fill="var(--surface)" stroke="var(--accent-teal)" stroke-width="2" />
+                <text x="85" y="53" text-anchor="middle" fill="var(--accent-teal)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">USER INPUT</text>
+                <text x="85" y="69" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">A[3:0] switches</text>
+
+                <rect x="20" y="106" width="130" height="52" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
+                <text x="85" y="129" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PRESET KEY</text>
+                <text x="85" y="145" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">K[3:0] reference</text>
+
+                <line x1="150" y1="56" x2="210" y2="80" stroke="var(--accent-teal)" stroke-width="2" marker-end="url(#arr2)" />
+                <line x1="150" y1="132" x2="210" y2="108" stroke="var(--border-strong)" stroke-width="2" marker-end="url(#arr2)" />
+
+                <!-- Comparator -->
+                <rect x="214" y="54" width="166" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+                <text x="297" y="88" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4-BIT COMPARATOR</text>
+                <text x="297" y="106" text-anchor="middle" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="9">XNOR + AND Equality</text>
+
+                <!-- Control -->
+                <line x1="380" y1="94" x2="432" y2="94" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr2)" />
+                <rect x="436" y="42" width="180" height="44" rx="8" fill="var(--surface)" stroke="var(--accent-teal)" stroke-width="2" />
+                <text x="526" y="68" text-anchor="middle" fill="var(--accent-teal)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ACCESS GRANTED</text>
+
+                <rect x="436" y="102" width="180" height="44" rx="8" fill="var(--surface)" stroke="var(--danger)" stroke-width="2" />
+                <text x="526" y="128" text-anchor="middle" fill="var(--danger)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ACCESS DENIED</text>
+                <line x1="406" y1="94" x2="406" y2="124" stroke="var(--danger)" stroke-width="1.8" />
+                <line x1="406" y1="124" x2="432" y2="124" stroke="var(--danger)" stroke-width="1.8" marker-end="url(#arr2)" />
+                <line x1="406" y1="94" x2="406" y2="64" stroke="var(--accent-teal)" stroke-width="1.8" />
+                <line x1="406" y1="64" x2="432" y2="64" stroke="var(--accent-teal)" stroke-width="1.8" marker-end="url(#arr2)" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="doc-section">
+            <span class="mono-tag">04 // IMPLEMENTATION &amp; STATUS</span>
+            <h2>Implementation Notes &amp; Pending Files</h2>
+            <p>
+              Bitwise matching checks <code>match_i = ¬(A_i ⊕ K_i)</code> for each bit <code>i ∈ {0,1,2,3}</code>; the combined grant condition evaluates <code>GRANT = match_3 · match_2 · match_1 · match_0</code> (gated by enable when used).
+            </p>
+            <div class="doc-pending-note">
+              <strong>Documentation status:</strong> Final IC list, truth-table verification logs, Proteus screenshots, breadboard photos, and source code repository link are pending upload. No fabricated test results are included.
+            </div>
+          </article>
+        </div>
+
+        <aside class="doc-aside">
+          <div class="datasheet">
+            <div class="datasheet-head">
+              <span class="mono-tag">SPEC // ACS-4B</span>
+              <span class="badge-live">Documented</span>
+            </div>
+            <dl class="datasheet-list">
+              <div class="ds-row">
+                <dt>Input Width</dt>
+                <dd>4-bit binary key (16 codes)</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Core Logic</dt>
+                <dd>XNOR equality comparison &amp; AND gating</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Domain</dt>
+                <dd>Digital Logic Design</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Verification Media</dt>
+                <dd>Pending upload (schematics &amp; source)</dd>
+              </div>
+            </dl>
+            <div class="datasheet-footer">
+              <a href="../projects.html#hardware" class="btn btn-secondary btn-full">← Back to Hardware Projects</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">Md. Anas Ahmad Nirob<span class="brand-dot">.</span></span>
+        <span class="footer-sub">Project Documentation · Pure HTML, CSS &amp; Vanilla JavaScript</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono-tag">© <span id="currentYear">2026</span></span>
+        <a href="../projects.html" class="back-top">Projects</a>
+        <a href="#main" class="back-top" aria-label="Back to top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../projects.js?v=2"></script>
+</body>
+</html>
