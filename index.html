@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Md. Anas Ahmad Nirob — Undergraduate in Electronics and Communication Engineering (ECE) at KUET, Bangladesh. Focused on electronics, digital logic design, circuit design, semiconductor technology, VLSI, programming, and education." />
+  <title>Md. Anas Ahmad Nirob — ECE Undergraduate &amp; Aspiring Engineer</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e11'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='none' stroke='%23d89b56' stroke-width='3'/%3E%3Cpath d='M24 16V8M32 16V8M40 16V8M24 48v8M32 48v8M40 48v8M16 24H8M16 32H8M16 40H8M48 24h8M48 32h8M48 40h8' stroke='%234ec2b6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f1efe9'%3EAN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts with graceful fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Reading progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Md. Anas Ahmad Nirob — Home">
+        <span class="brand-chip" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Anas Nirob<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#focus" class="nav-link">Focus Areas</a></li>
+          <li><a href="workbench.html" class="nav-link">Logic Lab</a></li>
+          <li><a href="#journey" class="nav-link">Tracks</a></li>
+          <li><a href="#initiatives" class="nav-link">Initiatives</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light drafting paper theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="circuitCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>KUET · ECE Undergraduate · Bangladesh</span>
+          </div>
+
+          <h1 class="hero-title">
+            Md. Anas Ahmad<br />
+            <span class="hero-accent">Nirob</span>
+          </h1>
+
+          <p class="hero-lead">
+            Turning theoretical foundations in <strong>electronics</strong>, <strong>digital logic</strong>,
+            and <strong>VLSI</strong> into practical engineering solutions — driven by curiosity,
+            continuous learning, and accessible education.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#focus" class="btn btn-primary">
+              Explore Focus Areas
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="workbench.html" class="btn btn-secondary">Open Logic Lab</a>
+          </div>
+
+          <div class="hero-meta" aria-label="Quick profile metadata">
+            <div class="meta-item">
+              <span class="meta-label">University</span>
+              <span class="meta-value">KUET, Khulna</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">Department</span>
+              <span class="meta-value">ECE</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">Ambition</span>
+              <span class="meta-value">Innovation &amp; Impact</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Silicon Die Diagram -->
+        <div class="hero-visual">
+          <div class="die-card" role="region" aria-label="Interactive ECE Domain Chip Diagram">
+            <div class="die-header">
+              <span class="mono-tag">DIE_REV 1.0 // INTERACTIVE</span>
+              <span class="mono-tag die-hint">Select a block</span>
+            </div>
+
+            <svg class="die-svg" id="dieSvg" viewBox="0 0 420 380" role="img" aria-label="Interactive microchip block diagram representing academic interests">
+              <defs>
+                <linearGradient id="copperGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" />
+                  <stop offset="100%" stop-color="var(--accent-teal)" />
+                </linearGradient>
+                <pattern id="dieGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1" />
+                </pattern>
+              </defs>
+
+              <!-- Outer IC package frame -->
+              <rect x="44" y="34" width="332" height="312" rx="18" class="die-package" />
+              <rect x="58" y="48" width="304" height="284" rx="12" fill="url(#dieGrid)" class="die-substrate" />
+
+              <!-- Pin-1 orientation notch -->
+              <circle cx="72" cy="62" r="4" class="die-pin1" />
+
+              <!-- Package pins -->
+              <g class="die-pins" aria-hidden="true">
+                <!-- Left pins -->
+                <rect x="28" y="78" width="16" height="8" rx="2" />
+                <rect x="28" y="116" width="16" height="8" rx="2" />
+                <rect x="28" y="154" width="16" height="8" rx="2" />
+                <rect x="28" y="192" width="16" height="8" rx="2" />
+                <rect x="28" y="230" width="16" height="8" rx="2" />
+                <rect x="28" y="268" width="16" height="8" rx="2" />
+                <rect x="28" y="302" width="16" height="8" rx="2" />
+                <!-- Right pins -->
+                <rect x="376" y="78" width="16" height="8" rx="2" />
+                <rect x="376" y="116" width="16" height="8" rx="2" />
+                <rect x="376" y="154" width="16" height="8" rx="2" />
+                <rect x="376" y="192" width="16" height="8" rx="2" />
+                <rect x="376" y="230" width="16" height="8" rx="2" />
+                <rect x="376" y="268" width="16" height="8" rx="2" />
+                <rect x="376" y="302" width="16" height="8" rx="2" />
+                <!-- Top pins -->
+                <rect x="98" y="18" width="8" height="16" rx="2" />
+                <rect x="148" y="18" width="8" height="16" rx="2" />
+                <rect x="198" y="18" width="8" height="16" rx="2" />
+                <rect x="248" y="18" width="8" height="16" rx="2" />
+                <rect x="298" y="18" width="8" height="16" rx="2" />
+                <!-- Bottom pins -->
+                <rect x="98" y="346" width="8" height="16" rx="2" />
+                <rect x="148" y="346" width="8" height="16" rx="2" />
+                <rect x="198" y="346" width="8" height="16" rx="2" />
+                <rect x="248" y="346" width="8" height="16" rx="2" />
+                <rect x="298" y="346" width="8" height="16" rx="2" />
+              </g>
+
+              <!-- Routing traces -->
+              <g class="die-traces" aria-hidden="true">
+                <path d="M168 120 L210 120 L210 156" data-trace="logic" />
+                <path d="M252 120 L210 120" data-trace="vlsi" />
+                <path d="M168 190 L176 190" data-trace="circuits" />
+                <path d="M244 190 L252 190" data-trace="semi" />
+                <path d="M168 260 L210 260 L210 224" data-trace="code" />
+                <path d="M252 260 L210 260" data-trace="edu" />
+                <path d="M44 120 L78 120" data-trace="logic" />
+                <path d="M376 120 L342 120" data-trace="vlsi" />
+                <path d="M44 196 L78 196" data-trace="circuits" />
+                <path d="M376 196 L342 196" data-trace="semi" />
+                <path d="M44 268 L78 268" data-trace="code" />
+                <path d="M376 268 L342 268" data-trace="edu" />
+              </g>
+
+              <!-- Central core label -->
+              <rect x="176" y="156" width="68" height="68" rx="10" class="die-core" />
+              <text x="210" y="186" text-anchor="middle" class="die-core-text">ECE</text>
+              <text x="210" y="203" text-anchor="middle" class="die-core-sub">KUET</text>
+
+              <!-- Functional interactive blocks -->
+              <g class="die-block is-active" tabindex="0" role="button" data-die="logic" aria-label="Digital Logic Design block">
+                <rect x="78" y="88" width="90" height="64" rx="8" />
+                <text x="90" y="108" class="blk-idx">01</text>
+                <text x="90" y="128" class="blk-title">DIGITAL</text>
+                <text x="90" y="142" class="blk-sub">LOGIC</text>
+              </g>
+
+              <g class="die-block" tabindex="0" role="button" data-die="vlsi" aria-label="VLSI block">
+                <rect x="252" y="88" width="90" height="64" rx="8" />
+                <text x="264" y="108" class="blk-idx">02</text>
+                <text x="264" y="128" class="blk-title">VLSI</text>
+                <text x="264" y="142" class="blk-sub">DESIGN</text>
+              </g>
+
+              <g class="die-block" tabindex="0" role="button" data-die="circuits" aria-label="Circuit Design block">
+                <rect x="78" y="158" width="90" height="64" rx="8" />
+                <text x="90" y="178" class="blk-idx">03</text>
+                <text x="90" y="198" class="blk-title">CIRCUIT</text>
+                <text x="90" y="212" class="blk-sub">DESIGN</text>
+              </g>
+
+              <g class="die-block" tabindex="0" role="button" data-die="semi" aria-label="Semiconductor Technology block">
+                <rect x="252" y="158" width="90" height="64" rx="8" />
+                <text x="264" y="178" class="blk-idx">04</text>
+                <text x="264" y="198" class="blk-title">SEMI-</text>
+                <text x="264" y="212" class="blk-sub">CONDUCTOR</text>
+              </g>
+
+              <g class="die-block" tabindex="0" role="button" data-die="code" aria-label="Programming block">
+                <rect x="78" y="228" width="90" height="64" rx="8" />
+                <text x="90" y="248" class="blk-idx">05</text>
+                <text x="90" y="268" class="blk-title">CODE &amp;</text>
+                <text x="90" y="282" class="blk-sub">PROBLEM</text>
+              </g>
+
+              <g class="die-block" tabindex="0" role="button" data-die="edu" aria-label="Education and Leadership block">
+                <rect x="252" y="228" width="90" height="64" rx="8" />
+                <text x="264" y="248" class="blk-idx">06</text>
+                <text x="264" y="268" class="blk-title">EDU &amp;</text>
+                <text x="264" y="282" class="blk-sub">IMPACT</text>
+              </g>
+            </svg>
+
+            <div class="die-readout" id="dieReadout" aria-live="polite">
+              <div class="readout-top">
+                <span class="readout-id" id="readoutId">BLOCK 01 // LOGIC</span>
+                <span class="readout-bus" id="readoutBus">HARDWARE</span>
+              </div>
+              <h2 class="readout-title" id="readoutTitle">Digital Logic Design</h2>
+              <p class="readout-desc" id="readoutDesc">
+                Boolean algebra, combinational &amp; sequential circuits, and structured digital thinking that bridges abstract theory to silicon hardware.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / Profile</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">
+            Grounded in curiosity, engineering fundamentals, and a desire to build work that serves people.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose reveal">
+            <p class="about-lead">
+              My name is <strong>Md. Anas Ahmad Nirob</strong>, and I am currently pursuing my undergraduate degree in
+              <strong>Electronics and Communication Engineering (ECE)</strong> at
+              <strong>Khulna University of Engineering &amp; Technology (KUET)</strong>, Bangladesh.
+            </p>
+            <p>
+              I am a passionate, ambitious, and curious individual with a strong interest in technology, innovation, and problem-solving. My academic interests include electronics, digital logic design, circuit design, semiconductor technology, and VLSI. I enjoy exploring new technologies and transforming theoretical knowledge into practical projects.
+            </p>
+            <p>
+              Alongside my academic journey, I have a keen interest in programming, entrepreneurship, education, and leadership. I am also involved in educational initiatives, where I aim to make learning more accessible and effective for students.
+            </p>
+            <p>
+              I believe in continuous learning, personal development, and working collaboratively to achieve meaningful goals. My long-term ambition is to become a skilled engineer, contribute to technological innovation, and build something impactful that creates value for society.
+            </p>
+
+            <div class="pillar-row" aria-label="Core personal pillars">
+              <div class="pillar-card">
+                <span class="pillar-num">I</span>
+                <h3>Continuous Learning</h3>
+                <p>Deepening core ECE intuition while staying open to emerging technologies.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">II</span>
+                <h3>Collaborative Growth</h3>
+                <p>Working thoughtfully with peers and communities to reach meaningful goals.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">III</span>
+                <h3>Societal Impact</h3>
+                <p>Turning engineering skill and education into practical value for others.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Datasheet Profile Card -->
+          <aside class="datasheet reveal" aria-label="Profile Datasheet">
+            <div class="datasheet-head">
+              <span class="mono-tag">SPEC SHEET // AN-ECE</span>
+              <span class="badge-live">Active Student</span>
+            </div>
+
+            <dl class="datasheet-list">
+              <div class="ds-row">
+                <dt>Full Name</dt>
+                <dd>Md. Anas Ahmad Nirob</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Degree</dt>
+                <dd>B.Sc. in ECE (Undergraduate)</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Institution</dt>
+                <dd>Khulna University of Engineering &amp; Technology (KUET)</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Location</dt>
+                <dd>Khulna, Bangladesh</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Hardware Focus</dt>
+                <dd>Electronics, Digital Logic, Circuits, Semiconductors, VLSI</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Complementary</dt>
+                <dd>Programming, Entrepreneurship, Education, Leadership</dd>
+              </div>
+              <div class="ds-row">
+                <dt>Core Ethos</dt>
+                <dd>Theory → Practice → Impact</dd>
+              </div>
+            </dl>
+
+            <div class="datasheet-footer">
+              <a href="#contact" class="btn btn-secondary btn-full">Connect With Me</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus Areas Section -->
+    <section class="section section-alt" id="focus">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-kicker">02 / Domains</span>
+            <h2 class="section-title">Interests &amp; Focus Areas</h2>
+            <p class="section-subtitle">
+              From transistor physics and logic gates to software, leadership, and accessible education.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter focus areas">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (8)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="hardware">Hardware &amp; Silicon</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="software">Programming</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="leadership">Impact &amp; Leadership</button>
+          </div>
+        </div>
+
+        <div class="focus-grid" id="focusGrid">
+          <article class="focus-card reveal" data-category="hardware">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h4l3-7 6 14 3-7h4" />
+                </svg>
+              </span>
+              <span class="card-code">HW-01</span>
+            </div>
+            <h3>Electronics</h3>
+            <p>Understanding foundational analog and electronic systems, component characteristics, signal behavior, and hands-on bench experimentation.</p>
+            <div class="tag-row">
+              <span>Signals</span>
+              <span>Components</span>
+              <span>Prototyping</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="hardware">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7h6M3 17h6M9 4v16h4a8 8 0 0 0 0-16H9zM21 12h-1" />
+                </svg>
+              </span>
+              <span class="card-code">HW-02</span>
+            </div>
+            <h3>Digital Logic Design</h3>
+            <p>Designing structured Boolean systems with combinational and sequential logic, simplification methods, and clean state-driven architecture.</p>
+            <div class="tag-row">
+              <span>Boolean Logic</span>
+              <span>FSM</span>
+              <span>Sequential</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="hardware">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="2" />
+                  <circle cx="18" cy="18" r="2" />
+                  <path d="M8 6h6a4 4 0 0 1 4 4v6M6 8v6a4 4 0 0 0 4 4h6" />
+                </svg>
+              </span>
+              <span class="card-code">HW-03</span>
+            </div>
+            <h3>Circuit Design</h3>
+            <p>Translating theoretical circuit laws into practical schematics, analyzing behavior under real constraints, and iterating toward reliable designs.</p>
+            <div class="tag-row">
+              <span>Schematics</span>
+              <span>Analysis</span>
+              <span>Simulation</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="hardware">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M4 10h16M4 14h16M10 4v16M14 4v16" />
+                </svg>
+              </span>
+              <span class="card-code">HW-04</span>
+            </div>
+            <h3>Semiconductor Technology</h3>
+            <p>Exploring how modern electronic devices operate at the material and physics level—from silicon fundamentals to next-generation microelectronics.</p>
+            <div class="tag-row">
+              <span>Device Physics</span>
+              <span>Silicon</span>
+              <span>Microelectronics</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="hardware">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="7" width="10" height="10" rx="1.5" />
+                  <path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4" />
+                </svg>
+              </span>
+              <span class="card-code">HW-05</span>
+            </div>
+            <h3>VLSI</h3>
+            <p>Developing a chip-level mindset for Very-Large-Scale Integration—connecting logic synthesis, transistor networks, and scalable digital systems.</p>
+            <div class="tag-row">
+              <span>IC Architecture</span>
+              <span>RTL Thinking</span>
+              <span>Integration</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="software">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 9 4 12 8 15" />
+                  <polyline points="16 9 20 12 16 15" />
+                  <line x1="14" y1="6" x2="10" y2="18" />
+                </svg>
+              </span>
+              <span class="card-code">SW-01</span>
+            </div>
+            <h3>Programming</h3>
+            <p>Applying structured coding and algorithmic thinking to solve engineering problems, automate workflows, and prototype interactive ideas.</p>
+            <div class="tag-row">
+              <span>Problem Solving</span>
+              <span>Algorithms</span>
+              <span>Tooling</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="leadership">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83" />
+                  <path d="M12 7a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9z" />
+                  <path d="M10 21h4" />
+                </svg>
+              </span>
+              <span class="card-code">IM-01</span>
+            </div>
+            <h3>Entrepreneurship</h3>
+            <p>Spotting real needs around technology and society, framing practical solutions, and cultivating the mindset to turn concepts into durable value.</p>
+            <div class="tag-row">
+              <span>Innovation</span>
+              <span>Strategy</span>
+              <span>Value Creation</span>
+            </div>
+          </article>
+
+          <article class="focus-card reveal" data-category="leadership">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 10l10-5 10 5-10 5-10-5z" />
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+                  <path d="M22 10v6" />
+                </svg>
+              </span>
+              <span class="card-code">IM-02</span>
+            </div>
+            <h3>Education &amp; Leadership</h3>
+            <p>Contributing to educational initiatives aimed at making learning clearer, more accessible, and more effective through collaboration and mentorship.</p>
+            <div class="tag-row">
+              <span>Teaching</span>
+              <span>Collaboration</span>
+              <span>Community</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Logic Gate Workbench Launcher -->
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="wb-launcher reveal">
+          <div class="wb-launcher-copy">
+            <span class="section-kicker">03 / Interactive Lab</span>
+            <h2 class="section-title">Digital Logic Workbench</h2>
+            <p class="section-subtitle">
+              I built a dedicated interactive page to explore core digital logic gates — toggle inputs <code>A</code> and <code>B</code>, inspect live truth tables, watch signal timing waveforms, and browse 7400-series IC references.
+            </p>
+
+            <div class="wb-launcher-features" aria-label="Workbench features">
+              <span>7 Logic Gates</span>
+              <span>Clickable Truth Tables</span>
+              <span>Live Timing Trace</span>
+              <span>IC 7400 Reference</span>
+            </div>
+
+            <a href="workbench.html" class="btn btn-primary">
+              Launch Digital Logic Workbench
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <a href="workbench.html" class="wb-launcher-preview" aria-label="Open Digital Logic Workbench page">
+            <div class="wbp-top">
+              <span class="mono-tag">workbench.html</span>
+              <span class="badge-live">Live Tool</span>
+            </div>
+            <svg class="wbp-svg" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+              <path d="M22 48 H108" stroke="var(--accent-teal)" stroke-width="3" stroke-linecap="round" />
+              <path d="M22 92 H108" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round" />
+              <path d="M108 32 H152 A38 38 0 0 1 152 108 H108 Z" fill="var(--surface-elevated)" stroke="var(--text)" stroke-width="2.6" />
+              <circle cx="198" cy="70" r="8" fill="var(--bg-alt)" stroke="var(--text)" stroke-width="2.4" />
+              <path d="M206 70 H298" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="22" cy="48" r="5" fill="var(--accent-teal)" />
+              <circle cx="22" cy="92" r="5" fill="var(--border-strong)" />
+              <circle cx="298" cy="70" r="8" fill="var(--accent)" />
+              <text x="22" y="34" fill="var(--accent-teal)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">A=1</text>
+              <text x="22" y="114" fill="var(--text-soft)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">B=0</text>
+              <text x="298" y="50" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Q=1</text>
+            </svg>
+            <div class="wbp-bottom">
+              <span class="mono-tag">AND · OR · NOT · XOR · NAND · NOR · XNOR</span>
+              <span class="wbp-arrow">Open →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Tracks & Upcoming Project Slots -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / Projects &amp; Tracks</span>
+          <h2 class="section-title">Building From Theory to Practice</h2>
+          <p class="section-subtitle">
+            I keep this space honest and evolving — showcasing the engineering tracks I am actively exploring, ready to be updated with completed builds and repositories as they ship.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-visual pv-logic" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">TRACK 01</span>
+              <div class="pv-symbol">01 → 10</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">In Exploration</span>
+                <span class="mono-tag">Digital Systems</span>
+              </div>
+              <h3>Combinational &amp; Sequential Logic Builds</h3>
+              <p>Exploring adders, multiplexers, counters, and finite state machine concepts to translate Boolean theory into testable digital circuits.</p>
+              <button class="text-link" type="button" data-project="logic-builds">
+                Inspect Track Details <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual pv-vlsi" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">TRACK 02</span>
+              <div class="pv-symbol">CMOS / IC</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill">Academic Focus</span>
+                <span class="mono-tag">VLSI &amp; Silicon</span>
+              </div>
+              <h3>Semiconductor &amp; VLSI Foundations</h3>
+              <p>Building strong intuition around transistor-level behavior, semiconductor devices, and integrated circuit design workflows for future chip projects.</p>
+              <button class="text-link" type="button" data-project="vlsi-track">
+                Inspect Track Details <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual pv-edu" aria-hidden="true">
+              <div class="pv-grid"></div>
+              <span class="pv-badge">TRACK 03</span>
+              <div class="pv-symbol">LEARN()</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="status-pill is-teal">Ongoing Initiative</span>
+                <span class="mono-tag">EdTech &amp; Community</span>
+              </div>
+              <h3>Accessible Learning Initiatives</h3>
+              <p>Working on educational efforts focused on making technical and foundational concepts clearer, more approachable, and more effective for students.</p>
+              <button class="text-link" type="button" data-project="edu-initiative">
+                Inspect Track Details <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="slot-note reveal">
+          <span class="mono-tag">CUSTOMIZE NOTE</span>
+          <p>Ready to showcase finished labs, GitHub repositories, or PCB photos? Edit the <code>PROJECT_TRACKS</code> array in <code>script.js</code> to add live links, screenshots, and completed builds anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beyond the Lab: Initiatives & Leadership -->
+    <section class="section" id="initiatives">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 / Beyond the Circuit</span>
+          <h2 class="section-title">Education, Leadership &amp; Vision</h2>
+          <p class="section-subtitle">
+            Engineering reaches furthest when paired with clear communication, thoughtful leadership, and an eye for real human needs.
+          </p>
+        </div>
+
+        <div class="initiatives-grid">
+          <article class="init-card init-featured reveal">
+            <span class="mono-tag">PILLAR 01 // EDUCATION</span>
+            <h3>Making Learning More Accessible</h3>
+            <p>
+              Through involvement in educational initiatives, I aim to break down challenging topics into clear, structured ideas so students can build confidence and learn more effectively.
+            </p>
+            <ul class="init-list">
+              <li>Clarity-first explanations over rote memorization</li>
+              <li>Encouraging curiosity and active problem-solving</li>
+              <li>Collaborative study and peer-support culture</li>
+            </ul>
+          </article>
+
+          <article class="init-card reveal">
+            <span class="mono-tag">PILLAR 02 // ENTREPRENEURSHIP</span>
+            <h3>Ideas With Real-World Value</h3>
+            <p>
+              I am drawn to entrepreneurship as a bridge between engineering breakthroughs and everyday impact — identifying meaningful problems and thinking rigorously about how to solve them sustainably.
+            </p>
+          </article>
+
+          <article class="init-card reveal">
+            <span class="mono-tag">PILLAR 03 // LEADERSHIP</span>
+            <h3>Collaborative Execution</h3>
+            <p>
+              Great outcomes rarely happen alone. I value teamwork, ownership, and personal development — bringing people together around shared, ambitious goals.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy Statement -->
+    <section class="philosophy-band" aria-label="Personal philosophy">
+      <div class="container philosophy-inner reveal">
+        <span class="section-kicker">Personal Philosophy</span>
+        <blockquote class="philosophy-quote">
+          “Dream big, stay curious, keep learning, and turn ideas into reality.”
+        </blockquote>
+        <p class="philosophy-attr">— Md. Anas Ahmad Nirob</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="section-kicker">06 / Contact</span>
+            <h2 class="section-title">Let’s Connect &amp; Collaborate</h2>
+            <p class="contact-lead">
+              Whether you want to talk about electronics, VLSI, programming, educational initiatives, or collaborate on a meaningful idea, I’d be glad to hear from you.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-row">
+                <span class="contact-label">Location</span>
+                <span class="contact-value">KUET, Khulna, Bangladesh</span>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-label">Email</span>
+                <div class="contact-copy-wrap">
+                  <a class="contact-value contact-email-link" id="emailDisplay" href="mailto:anasahmadnirob21@gmail.com">anasahmadnirob21@gmail.com</a>
+                  <button class="copy-btn" type="button" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-label">Social Profiles</span>
+                <div class="social-links" id="socialLinks">
+                  <a href="#contact" data-social="github" class="social-pill">GitHub</a>
+                  <a href="#contact" data-social="linkedin" class="social-pill">LinkedIn</a>
+                  <a href="#contact" data-social="scholar" class="social-pill">Resume / CV</a>
+                </div>
+              </div>
+            </div>
+
+            <p class="config-hint">
+              Messages go directly to <strong>anasahmadnirob21@gmail.com</strong>. On your first live web submission, confirm the one-time activation email sent by FormSubmit to start receiving messages. You can also add your GitHub, LinkedIn, and CV links inside <code>PROFILE_CONFIG</code> in <code>script.js</code>.
+            </p>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/anasahmadnirob21@gmail.com" method="POST" novalidate>
+            <!-- FormSubmit configuration & honeypot -->
+            <input type="hidden" name="_subject" value="New Portfolio Message — Md. Anas Ahmad Nirob" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-row">
+              <div class="form-field">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" name="name" placeholder="e.g. Rafiq Ahmed" required autocomplete="name" />
+                <span class="field-error" id="nameError" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="senderEmail">Email Address</label>
+                <input type="email" id="senderEmail" name="email" placeholder="you@domain.com" required autocomplete="email" />
+                <span class="field-error" id="emailError" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="senderTopic">Topic</label>
+              <select id="senderTopic" name="topic">
+                <option value="Collaboration">Project Collaboration</option>
+                <option value="Academic">Academic / ECE Discussion</option>
+                <option value="Education">Educational Initiative</option>
+                <option value="Opportunity">Opportunity or Mentorship</option>
+                <option value="Hello">Just Saying Hello</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="5" placeholder="Write a short note about what you'd like to discuss..." required></textarea>
+              <span class="field-error" id="messageError" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <span id="submitLabel">Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">Md. Anas Ahmad Nirob<span class="brand-dot">.</span></span>
+        <span class="footer-sub">ECE Undergraduate · Khulna University of Engineering &amp; Technology (KUET)</span>
+      </div>
+
+      <div class="footer-right">
+        <span class="mono-tag">© <span id="currentYear">2026</span></span>
+        <a href="#top" class="back-top" aria-label="Back to top">
+          Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Track Modal -->
+  <div class="modal-backdrop" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-meta">
+        <span class="status-pill" id="modalStatus">In Exploration</span>
+        <span class="mono-tag" id="modalCategory">Track</span>
+      </div>
+      <h2 id="modalTitle">Track Title</h2>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-section">
+        <h3>Key Focus Topics</h3>
+        <ul id="modalTopics"></ul>
+      </div>
+      <div class="modal-section">
+        <h3>Next Milestone</h3>
+        <p id="modalNext"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
