@@ -577,6 +577,217 @@ code {
   background: var(--border);
 }
 
+/* Reference-Style Hero Portrait Card (Silicon Lab Notebook Palette) */
+.hero-portrait-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 18px 0 34px;
+  transition: transform 0.35s var(--ease);
+}
+
+.hero-portrait-card:hover {
+  transform: translateY(-5px) scale(1.015);
+}
+
+.hpc-frame {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgba(216, 155, 86, 0.08);
+  transition: border-color 0.3s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.hero-portrait-card:hover .hpc-frame {
+  border-color: var(--accent-border);
+  box-shadow:
+    0 30px 72px rgba(0, 0, 0, 0.5),
+    0 0 26px var(--accent-soft),
+    0 0 18px var(--accent-teal-soft);
+}
+
+[data-theme="light"] .hero-portrait-card:hover .hpc-frame {
+  box-shadow:
+    0 24px 56px rgba(21, 24, 29, 0.14),
+    0 0 18px var(--accent-soft);
+}
+
+.hpc-topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 4px 10px;
+}
+
+.hpc-tag {
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+.hpc-photo-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  background: var(--bg-alt);
+}
+
+.hpc-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  display: block;
+}
+
+/* Bottom Glassmorphic Info Overlay */
+.hpc-overlay {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 24px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(12, 14, 17, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(241, 239, 233, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-theme="light"] .hpc-overlay {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(20, 23, 28, 0.12);
+}
+
+.hpc-edu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hpc-edu-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hpc-edu-title svg {
+  color: var(--accent-teal);
+  flex-shrink: 0;
+}
+
+.hpc-edu-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.hpc-period {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+  border: 1px solid var(--accent-teal-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Floating Corner Stat Badges */
+.hpc-float {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 13px;
+  background: rgba(20, 24, 31, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+[data-theme="light"] .hpc-float {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.hpc-float:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+}
+
+.hpc-float-tl {
+  top: 0;
+  left: -18px;
+}
+
+.hpc-float-br {
+  bottom: -6px;
+  right: -18px;
+}
+
+.hpc-float-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hpc-float-icon.is-teal {
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+  border: 1px solid var(--accent-teal-border);
+}
+
+.hpc-float-icon.is-copper {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.hpc-float-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.hpc-float-text strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hpc-float-text span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.about-die-col {
+  width: 100%;
+}
+
 /* Interactive Silicon Die Card */
 .die-card {
   background: var(--surface);
@@ -3005,6 +3216,25 @@ code {
   .focus-grid,
   .verilog-stats {
     grid-template-columns: 1fr;
+  }
+
+  .hpc-float-tl {
+    left: 6px;
+  }
+
+  .hpc-float-br {
+    right: 6px;
+  }
+
+  .hpc-overlay {
+    left: 8px;
+    right: 8px;
+    bottom: 28px;
+    padding: 9px 10px;
+  }
+
+  .hpc-edu-title {
+    font-size: 0.74rem;
   }
 
   .meta-divider {
